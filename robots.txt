@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lepotnistudionova.si/sitemap.xml

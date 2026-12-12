@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dušan Pšajd s.p. – montažne hiše in gradbena dela, Ptuj</title>
+<meta name="description" content="Montažne hiše, novogradnje, adaptacije, fasade, keramika, ometi, estrihi in zidarska dela. Družinska ekipa Dušan in Jaka Pšajd, Ptuj z okolico. Pokličite ali pošljite SMS: 041 371 077.">
+<meta name="theme-color" content="#141619">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="modulepreload" href="vendor/three.min.js">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F5B820'/%3E%3Cpath d='M6 25h20M8.5 25V15.5L16 9l7.5 6.5V25' stroke='%230d0e10' stroke-width='2.6' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#141619; --bg2:#1b1e22; --bg3:#23272c; --line:#2f343a;
+  --txt:#eceae6; --mut:#9da3aa;
+  --rum:#F5B820; --rum2:#ffcf4d; --tem:#0d0e10;
+  --r:16px; --max:1200px;
+  --h:"Space Grotesk",system-ui,sans-serif; --b:"Inter",system-ui,sans-serif;
+  --e:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--txt);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--rum);color:var(--tem)}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--h);font-weight:700;line-height:1.05;letter-spacing:-.025em}
+h2{font-size:clamp(34px,4.6vw,58px)}
+.oz{font:600 12.5px/1 var(--h);letter-spacing:.18em;text-transform:uppercase;color:var(--rum);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.oz::before{content:"";width:26px;height:2px;background:var(--rum)}
+.mut{color:var(--mut)}
+section{padding:120px 0;position:relative}
+.skip{position:absolute;left:-999px;top:8px;background:var(--rum);color:var(--tem);padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+.trak{height:8px;background:repeating-linear-gradient(-45deg,var(--rum) 0 14px,var(--tem) 14px 28px)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--h);padding:17px 24px;border-radius:12px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s var(--e),background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-r{background:var(--rum);color:var(--tem);box-shadow:0 10px 30px -10px rgba(245,184,32,.6)}
+.btn-r:hover{background:var(--rum2);box-shadow:0 16px 40px -10px rgba(245,184,32,.7)}
+.btn-o{border-color:rgba(255,255,255,.18);color:var(--txt);background:rgba(20,22,25,.35);backdrop-filter:blur(8px)}
+.btn-o:hover{border-color:var(--rum)}
+
+/* ===== glava ===== */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.trd{background:rgba(20,22,25,.78);backdrop-filter:blur(14px) saturate(1.4);border-color:rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{font:700 19px/1 var(--h);letter-spacing:.06em;display:block}
+.logo small{font:500 10.5px/1 var(--h);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);display:block;margin-top:5px}
+.menu{display:flex;gap:30px;align-items:center;list-style:none}
+.menu a{text-decoration:none;font:500 15px/1 var(--h);color:var(--mut);transition:color .15s}
+.menu a:hover{color:var(--txt)}
+.menu .btn{padding:12px 18px;font-size:15px;color:var(--tem)}
+.burger{display:none;background:none;border:0;color:var(--txt);cursor:pointer;width:44px;height:44px}
+
+/* ===== 3D tura ===== */
+.tura{height:1100vh;position:relative}
+.oder{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+#platno{position:absolute;inset:0;width:100%;height:100%;display:block}
+.oder::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(10,11,13,.55) 100%),
+             linear-gradient(90deg,rgba(14,15,17,.72) 0,rgba(14,15,17,.25) 38%,transparent 60%)}
+.plast{position:absolute;inset:0;z-index:2;pointer-events:none}
+.plast a,.plast button{pointer-events:auto}
+
+.uvod{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);transition:opacity .6s var(--e),transform .8s var(--e)}
+.uvod h1{font-size:clamp(46px,6.4vw,96px);max-width:11ch}
+.uvod h1 em{font-style:normal;color:var(--rum)}
+.uvod p{font-size:clamp(17px,1.5vw,20px);color:#c4c8cd;margin:24px 0 34px;max-width:470px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.uvod:not(.akt){opacity:0;transform:translateY(-56%)}
+.uvod:not(.akt) a{pointer-events:none}
+.scroll{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:500 12px/1 var(--h);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);transition:opacity .4s}
+.scroll i{width:24px;height:38px;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;position:relative}
+.scroll i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:8px;border-radius:2px;background:var(--rum);transform:translateX(-50%);animation:kolesce 1.8s infinite}
+@keyframes kolesce{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,14px)}}
+.scroll:not(.akt){opacity:0}
+
+.pogl{position:absolute;left:max(28px,calc((100vw - var(--max))/2 + 28px));bottom:clamp(28px,7vh,80px);width:min(440px,calc(100vw - 56px));
+  background:rgba(18,20,23,.66);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px 30px 26px;
+  opacity:0;transform:translateY(26px) scale(.98);transition:opacity .55s var(--e),transform .7s var(--e);box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.pogl.akt{opacity:1;transform:none}
+.pogl:not(.akt) a{pointer-events:none}
+.pogl .st{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.pogl .st span{font:600 12px/1 var(--h);letter-spacing:.18em;text-transform:uppercase;color:var(--rum)}
+.pogl .st b{font:700 13px/1 var(--h);color:#5b626a}
+.pogl h2{font-size:clamp(28px,2.8vw,38px);margin-bottom:12px}
+.pogl p{color:#c0c4c9;font-size:16px}
+.pogl ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pogl li{font:500 13px/1 var(--h);padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#d7dade}
+.fas-koraki{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.fas-koraki span{font:600 12.5px/1.25 var(--h);padding:12px 10px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:#6c737b;position:relative;overflow:hidden;transition:color .3s,border-color .3s}
+.fas-koraki span::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--rum);transition:width .5s var(--e)}
+.fas-koraki span.akt{color:var(--txt);border-color:rgba(245,184,32,.35)}
+.fas-koraki span.akt::before{width:100%}
+.pogl .btn{margin-top:22px}
+.pogl.zadnja{left:50%;bottom:clamp(28px,7vh,80px);transform:translate(-50%,26px) scale(.98);text-align:center;width:min(560px,calc(100vw - 40px))}
+.pogl.zadnja.akt{transform:translate(-50%,0)}
+.pogl.zadnja .cta{justify-content:center}
+
+.tirnica{position:absolute;right:max(28px,calc((100vw - var(--max))/2 + 28px));top:50%;transform:translateY(-50%);display:flex;gap:18px;align-items:stretch;transition:opacity .4s}
+.tirnica ol{list-style:none;display:flex;flex-direction:column;justify-content:space-between;gap:20px;text-align:right}
+.tirnica li{font:500 12.5px/1 var(--h);letter-spacing:.06em;color:#5b626a;transition:color .3s}
+.tirnica li.akt{color:#d7dade}
+.tirnica .pot{width:2px;background:rgba(255,255,255,.1);border-radius:2px;position:relative;overflow:hidden}
+.tirnica .pot i{position:absolute;inset:0;background:var(--rum);transform-origin:top;transform:scaleY(0)}
+.oder.konec .tirnica,.oder.zacetek .tirnica{opacity:0}
+
+/* brez WebGL: poglavja kot navaden seznam */
+html:not(.ima-3d) .tura{height:auto}
+html:not(.ima-3d) .oder{position:relative;height:auto;padding:120px 0 60px}
+html:not(.ima-3d) .oder::before,html:not(.ima-3d) #platno,html:not(.ima-3d) .tirnica,html:not(.ima-3d) .scroll{display:none}
+html:not(.ima-3d) .plast{position:relative;display:grid;gap:20px;padding:0 28px;max-width:var(--max);margin:0 auto}
+html:not(.ima-3d) .uvod,html:not(.ima-3d) .pogl{position:relative;inset:auto;transform:none;opacity:1;left:auto;top:auto;bottom:auto;width:auto}
+html:not(.ima-3d) .uvod .wrap{padding:0}
+html:not(.ima-3d) .uvod{margin-bottom:40px}
+html:not(.ima-3d) .plast a{pointer-events:auto}
+
+/* ===== storitve ===== */
+.storitve{background:var(--bg2)}
+.glava-s{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.glava-s p{max-width:440px}
+.mreza{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.st-k{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px 28px;position:relative;overflow:hidden;transition:border-color .3s,transform .4s var(--e)}
+.st-k:hover{border-color:rgba(245,184,32,.5);transform:translateY(-4px)}
+.st-k::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(245,184,32,.09),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.st-k:hover::before{opacity:1}
+.st-k svg{width:42px;height:42px;margin-bottom:22px;color:var(--rum)}
+.st-k h3{font-size:21px;margin-bottom:10px}
+.st-k p{font-size:15px;color:var(--mut)}
+.st-k .n{position:absolute;right:22px;top:24px;font:500 12px/1 var(--h);color:#4a5058}
+.st-k.glavna{grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,#262016 0,var(--bg) 60%);border-color:rgba(245,184,32,.35);display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:36px}
+.st-k.glavna h3{font-size:clamp(30px,3vw,42px);margin:18px 0 14px}
+.st-k.glavna p{font-size:17px;color:#c0c4c9;max-width:420px}
+.st-k.glavna .oznaka{display:inline-block;font:600 12px/1 var(--h);letter-spacing:.14em;text-transform:uppercase;background:var(--rum);color:var(--tem);padding:8px 12px;border-radius:6px}
+.st-k.glavna ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:26px;font-size:15px;color:#d7dade}
+.st-k.glavna li{display:flex;gap:10px;align-items:center}
+.st-k.glavna li::before{content:"";width:7px;height:7px;background:var(--rum);transform:rotate(45deg);flex:none}
+.st-k .hisa-ikona{width:130px;height:auto;margin-bottom:0}
+
+/* ===== ekipa ===== */
+.ekipa .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:70px;align-items:center}
+.ekipa p.lead{color:var(--mut);margin-top:22px;max-width:460px}
+.clani{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.clan{background:var(--bg2);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .4s var(--e),border-color .3s}
+.clan:hover{transform:translateY(-4px);border-color:rgba(245,184,32,.45)}
+.clan .slika{aspect-ratio:4/5;position:relative;background:linear-gradient(180deg,#2a2e33,#1b1e22);display:grid;place-items:center;overflow:hidden}
+.clan .slika::after{content:"";position:absolute;inset:auto 0 0;height:8px;background:repeating-linear-gradient(-45deg,var(--rum) 0 10px,var(--tem) 10px 20px);opacity:.9}
+.clan .slika svg{width:78%;height:auto;position:absolute;bottom:8px}
+.clan .mono{position:absolute;top:18px;left:20px;font:700 13px/1 var(--h);letter-spacing:.16em;color:var(--rum)}
+.clan .txt{padding:20px 22px 22px}
+.clan h3{font-size:22px}
+.clan span{font:500 14px/1.4 var(--h);color:var(--mut)}
+.opomba{font-size:13px;color:#6a7078;margin-top:12px;grid-column:1/-1}
+
+.zakaj-m{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:70px}
+.zk{border-top:2px solid var(--line);padding-top:24px;transition:border-color .3s}
+.zk:hover{border-color:var(--rum)}
+.zk b{display:block;font:700 15px/1 var(--h);color:var(--rum);margin-bottom:16px}
+.zk h3{font-size:20px;margin-bottom:8px}
+.zk p{font-size:15px;color:var(--mut)}
+
+.potek{background:var(--bg2)}
+.koraki{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:56px;counter-reset:k;position:relative}
+.koraki::before{content:"";position:absolute;top:27px;left:28px;right:28px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px)}
+.korak::before{counter-increment:k;content:"0" counter(k);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--bg2);border:2px solid var(--rum);font:700 17px/1 var(--h);color:var(--rum);margin-bottom:22px;position:relative}
+.korak h3{font-size:19px;margin-bottom:8px}
+.korak p{font-size:15px;color:var(--mut)}
+
+.podrocje .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.zemljevid{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.zemljevid svg{width:100%;height:auto;border-radius:10px}
+.si-dvig{transform-origin:center;transition:transform .6s var(--e)}
+.zemljevid:hover .si-dvig{transform:translateY(-4px)}
+.kraji{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.kraji span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:500 14px/1 var(--h);color:var(--mut)}
+
+.kontakt{background:var(--rum);color:var(--tem);overflow:hidden}
+.kontakt .oz{color:var(--tem)}.kontakt .oz::before{background:var(--tem)}
+.kontakt .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.kontakt h2{font-size:clamp(38px,5vw,64px)}
+.kontakt p.lead{font-size:19px;margin:22px 0 32px;max-width:470px}
+.tel-velik{font:700 clamp(36px,4.8vw,60px)/1 var(--h);text-decoration:none;display:inline-block;letter-spacing:-.01em;border-bottom:4px solid var(--tem);padding-bottom:6px}
+.kontakt .btn-t{background:var(--tem);color:var(--rum)}
+.kontakt .btn-t2{border-color:var(--tem);color:var(--tem);background:transparent;backdrop-filter:none}
+.kontakt .cta{margin-top:32px}
+.sms{background:var(--tem);color:var(--txt);border-radius:20px;padding:32px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.sms h3{font-size:24px;margin-bottom:6px}
+.sms>p{color:var(--mut);font-size:15px;margin-bottom:22px}
+.sms label{display:block;font:500 12.5px/1 var(--h);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:18px 0 10px}
+.cipi{display:flex;flex-wrap:wrap;gap:8px}
+.cipi button{background:var(--bg3);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:9px 14px;font:500 14px/1 var(--b);cursor:pointer;transition:all .15s}
+.cipi button[aria-pressed="true"]{background:var(--rum);border-color:var(--rum);color:var(--tem)}
+.sms input,.sms textarea{width:100%;background:var(--bg3);border:1px solid var(--line);border-radius:10px;color:var(--txt);font:400 16px/1.4 var(--b);padding:13px 14px}
+.sms input:focus,.sms textarea:focus{outline:2px solid var(--rum);outline-offset:1px}
+.sms textarea{resize:vertical;min-height:84px}
+.predogled{margin-top:20px;background:#1f2a20;border:1px solid #2f4231;border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:14px;color:#cfe8d2;white-space:pre-wrap;min-height:52px}
+.sms .btn{width:100%;justify-content:center;margin-top:16px}
+
+footer{background:var(--tem);padding:70px 0 30px;font-size:15px}
+.noga{display:grid;grid-template-columns:1.3fr 1fr 1.4fr;gap:50px}
+footer h4{font:600 12.5px/1 var(--h);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
+footer p,footer dd{color:#c3c6ca}
+footer dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+footer dt{color:var(--mut)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--rum)}
+.spodaj{border-top:1px solid var(--line);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mut);font-size:13px}
+
+.mob-klic{display:none}
+.raz{opacity:0;transform:translateY(28px);transition:opacity .8s var(--e),transform .9s var(--e)}
+.raz.vid{opacity:1;transform:none}
+
+@media (max-width:1080px){.tirnica{display:none}}
+@media (max-width:980px){
+  .podrocje .wrap,.kontakt .wrap,.ekipa .wrap{grid-template-columns:1fr;gap:50px}
+  .mreza{grid-template-columns:repeat(2,1fr)}
+  .zakaj-m{grid-template-columns:1fr 1fr;gap:28px}
+  .koraki{grid-template-columns:1fr;gap:28px}
+  .koraki::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--line) 0 10px,transparent 10px 18px)}
+  .korak{display:grid;grid-template-columns:56px 1fr;column-gap:20px}
+  .korak::before{grid-row:span 2;margin:0}
+  .noga{grid-template-columns:1fr;gap:36px}
+  .menu{position:fixed;inset:74px 0 auto;flex-direction:column;background:var(--bg);padding:24px;gap:22px;border-bottom:1px solid var(--line);display:none}
+  .menu.odprt{display:flex}
+  .burger{display:grid;place-items:center}
+  section{padding:84px 0}
+  .mob-klic{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px}
+  .mob-klic a{flex:1;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  footer{padding-bottom:100px}
+  .oder::before{background:linear-gradient(0deg,rgba(14,15,17,.88) 0,rgba(14,15,17,.2) 48%,transparent 62%),linear-gradient(180deg,rgba(14,15,17,.6) 0,transparent 22%)}
+  .uvod{top:auto;bottom:96px;transform:none}
+  .uvod:not(.akt){transform:translateY(-20px)}
+  .pogl{left:14px;right:14px;width:auto;bottom:86px;padding:22px 22px 20px}
+  .pogl.zadnja{left:14px;right:14px;width:auto;top:auto;bottom:86px;transform:translateY(20px)}
+  .pogl.zadnja.akt{transform:none}
+  .scroll{display:none}
+  .st-k.glavna ul{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .mreza{grid-template-columns:1fr}
+  .st-k.glavna{grid-column:auto;grid-row:auto}
+  body{font-size:16px}
+  .zakaj-m{grid-template-columns:1fr}
+  .pogl p{font-size:15px}
+  .pogl ul{display:none}
+  .pogl h2{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important}
+  .raz{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"GeneralContractor",
+ "name":"Dušan Pšajd s.p.","legalName":"Oblaganje tal in sten, Dušan Pšajd s.p.",
+ "telephone":"+38641371077",
+ "address":{"@type":"PostalAddress","streetAddress":"Maistrova ulica 26A","postalCode":"2250","addressLocality":"Ptuj","addressCountry":"SI"},
+ "areaServed":"Ptuj z okolico",
+ "founder":{"@type":"Person","name":"Dušan Pšajd"},
+ "employee":[{"@type":"Person","name":"Dušan Pšajd"},{"@type":"Person","name":"Jaka Pšajd"}],
+ "taxID":"77406010","vatID":"SI77406010",
+ "knowsAbout":["Montažne hiše","Novogradnje","Adaptacije in obnove","Fasade in toplotna izolacija","Keramika in oblaganje tal in sten","Ometi in pleskanje","Estrihi","Zidarska dela","Betonska dela"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#storitve">Preskoči na vsebino</a>
+
+<header id="glava">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Dušan Pšajd – na vrh">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#F5B820"/><path d="M8 31h24M11 31V19.5L20 11.5l9 8V31" stroke="#0d0e10" stroke-width="3.2" fill="none" stroke-linejoin="round"/><path d="M17.5 31v-6.5h5V31" stroke="#0d0e10" stroke-width="2.6" fill="none"/></svg>
+      <span><b>PŠAJD</b><small>Gradbena dela</small></span>
+    </a>
+    <button class="burger" aria-label="Meni" aria-expanded="false" aria-controls="meni"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <ul class="menu" id="meni">
+      <li><a href="#storitve">Storitve</a></li>
+      <li><a href="#ekipa">Ekipa</a></li>
+      <li><a href="#potek">Potek</a></li>
+      <li><a href="#podrocje">Kje delamo</a></li>
+      <li><a href="tel:+38641371077" class="btn btn-r">041 371 077</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ===== 3D SPREHOD SKOZI HIŠO ===== -->
+<div class="tura" id="tura">
+  <div class="oder zacetek" id="oder">
+    <canvas id="platno" aria-label="3D sprehod skozi hišo v gradnji"></canvas>
+    <div class="plast">
+
+      <div class="uvod akt" data-od="-1" data-do=".03">
+        <div class="wrap">
+          <div class="oz">Montažne hiše · gradbena dela · Ptuj</div>
+          <h1>Gradimo trdno. Od plošče <em>do fasade.</em></h1>
+          <p>Montažne hiše, adaptacije in vsa gradbena dela – vse iz ene roke. Podrsajte in stopite v hišo.</p>
+          <div class="cta">
+            <a class="btn btn-r" href="tel:+38641371077"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>041 371 077</a>
+            <a class="btn btn-o" href="#sms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Pošljite SMS</a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll akt" data-od="-1" data-do=".02"><i></i>Podrsajte</div>
+
+      <div class="pogl" data-od=".035" data-do=".15">
+        <div class="st"><span>Montažne hiše</span><b>01 / 07</b></div>
+        <h2>Največ gradimo montažne hiše.</h2>
+        <p>Na pripravljeno temeljno ploščo postavimo stenske elemente, strop in streho – nato hišo dokončamo do ključa.</p>
+        <ul><li>Temeljna plošča</li><li>Stenski elementi</li><li>Streha</li><li>Do ključa</li></ul>
+      </div>
+
+      <div class="pogl" data-od=".165" data-do=".265">
+        <div class="st"><span>Vhod</span><b>02 / 07</b></div>
+        <h2>Stopimo noter.</h2>
+        <p>Zunaj stoji, notri se šele začne. Poglejte, kaj vse naredimo, preden se vselite – pri novogradnji ali prenovi.</p>
+      </div>
+
+      <div class="pogl" data-od=".28" data-do=".395">
+        <div class="st"><span>Ometi in pleskanje</span><b>03 / 07</b></div>
+        <h2>Stene, kot morajo biti.</h2>
+        <p>Notranji ometi, izravnave, glajenje in pleskanje – ravne stene in čisti robovi.</p>
+        <ul><li>Ometi</li><li>Izravnave</li><li>Glajenje</li><li>Pleskanje</li></ul>
+      </div>
+
+      <div class="pogl" data-od=".405" data-do=".55">
+        <div class="st"><span>Estrihi in keramika</span><b>04 / 07</b></div>
+        <h2>Tla, ki zdržijo.</h2>
+        <p>Najprej raven estrih, nato ploščice – v kopalnici, kuhinji, dnevni sobi ali na terasi.</p>
+        <ul><li>Estrihi</li><li>Talna keramika</li><li>Stenska keramika</li><li>Terase</li></ul>
+      </div>
+
+      <div class="pogl" data-od=".565" data-do=".69">
+        <div class="st"><span>Zidarska dela</span><b>05 / 07</b></div>
+        <h2>Opeka za opeko.</h2>
+        <p>Nosilne in predelne stene, preboji, preklade in predelave prostorov pri adaptacijah.</p>
+        <ul><li>Predelne stene</li><li>Preboji</li><li>Adaptacije</li></ul>
+      </div>
+
+      <div class="pogl" data-od=".70" data-do=".81">
+        <div class="st"><span>Zadnja vrata</span><b>06 / 07</b></div>
+        <h2>Še zunanjost.</h2>
+        <p>Skozi zadnja vrata na drugo stran – tam se postavlja gradbeni oder za fasado.</p>
+      </div>
+
+      <div class="pogl" data-od=".825" data-do=".96">
+        <div class="st"><span>Fasade</span><b>07 / 07</b></div>
+        <h2>Fasada v treh korakih.</h2>
+        <p>Toplotna izolacija prihrani pri ogrevanju, zaključni omet pa hišo zaščiti in ji da novo podobo.</p>
+        <div class="fas-koraki"><span>1 · Izolacijske plošče</span><span>2 · Armirni sloj z mrežico</span><span>3 · Zaključni omet</span></div>
+      </div>
+
+      <div class="pogl zadnja" data-od=".968" data-do="2">
+        <div class="st" style="justify-content:center"><span>Končano</span></div>
+        <h2>Ta hiša je končana. Naslednja je vaša.</h2>
+        <p>Pokličite ali pošljite SMS – dogovorimo se za ogled.</p>
+        <div class="cta">
+          <a class="btn btn-r" href="tel:+38641371077"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>041 371 077</a>
+          <a class="btn btn-o" href="#storitve">Vse storitve</a>
+        </div>
+      </div>
+
+      <div class="tirnica" aria-hidden="true">
+        <ol>
+          <li data-p=".035">Montaža</li><li data-p=".165">Vhod</li><li data-p=".28">Stene</li><li data-p=".405">Tla</li><li data-p=".565">Zidava</li><li data-p=".70">Ven</li><li data-p=".825">Fasada</li>
+        </ol>
+        <div class="pot"><i></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="trak" aria-hidden="true"></div>
+
+<!-- ===== STORITVE ===== -->
+<section class="storitve" id="storitve">
+  <div class="wrap">
+    <div class="glava-s raz">
+      <div><div class="oz">Storitve</div><h2>Vse, kar spada<br>v gradbeništvo.</h2></div>
+      <p class="mut">Od manjšega popravila do montažne hiše na ključ. Če vašega dela ni na seznamu, pokličite – verjetno ga delamo tudi mi.</p>
+    </div>
+    <div class="mreza raz">
+      <article class="st-k glavna">
+        <div>
+          <span class="oznaka">Največkrat gradimo</span>
+          <h3>Montažne hiše</h3>
+          <p>Od temeljne plošče do zaključne fasade. Montažna gradnja je hitra, suha in energijsko varčna – vi pa imate ves čas iste sogovornike.</p>
+          <ul><li>Temeljna plošča</li><li>Montaža elementov</li><li>Notranja dela</li><li>Fasada</li></ul>
+        </div>
+        <svg class="hisa-ikona" viewBox="0 0 120 70" fill="none" stroke="#F5B820" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 66h112"/><path d="M14 66V34L60 8l46 26v32"/><path d="M14 34h92M37 34v32M60 34v32M83 34v32" opacity=".45"/><path d="M52 66V50h16v16"/></svg>
+      </article>
+      <article class="st-k"><span class="n">02</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 42h36M10 42V22L24 10l14 12v20"/><path d="M19 42V30h10v12"/></svg>
+        <h3>Novogradnje</h3><p>Hiše in objekti od temeljev do strehe.</p></article>
+      <article class="st-k"><span class="n">03</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M8 40l14-14M22 26l6-6 8 8-6 6zM28 20l6-12 6 6-12 6"/><path d="M6 42l6-2-4-4z"/></svg>
+        <h3>Adaptacije</h3><p>Prenove stanovanj, hiš in kopalnic, sanacije.</p></article>
+      <article class="st-k"><span class="n">04</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="8" y="6" width="32" height="36"/><path d="M8 18h32M8 30h32M20 6v12M28 18v12M20 30v12"/></svg>
+        <h3>Fasade</h3><p>Toplotna izolacija in zaključni ometi na hišah in blokih.</p></article>
+      <article class="st-k"><span class="n">05</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 6h16v16H6zM26 6h16v16H26zM6 26h16v16H6zM26 26h16v16H26z"/></svg>
+        <h3>Keramika</h3><p>Oblaganje tal in sten – kopalnice, kuhinje, terase.</p></article>
+      <article class="st-k"><span class="n">06</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="8" y="8" width="26" height="12" rx="3"/><path d="M34 14h6v10H22v6"/><path d="M20 30h4v12h-4z"/></svg>
+        <h3>Ometi in pleskanje</h3><p>Notranji in zunanji ometi, glajenje, pleskanje.</p></article>
+      <article class="st-k"><span class="n">07</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 34h40M4 40h40"/><path d="M10 34c2-6 6-6 8 0s6 6 8 0 6-6 8 0"/></svg>
+        <h3>Estrihi</h3><p>Cementni estrihi in izravnave za talne obloge.</p></article>
+      <article class="st-k"><span class="n">08</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 12h18v8H4zM26 12h18v8H26zM14 24h20v8H14zM4 24h6v8H4zM38 24h6v8h-6zM4 36h18v8H4zM26 36h18v8H26z"/></svg>
+        <h3>Zidarska dela</h3><p>Zidanje sten, preboji, preklade.</p></article>
+      <article class="st-k"><span class="n">09</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 40h36M10 40V26h28v14"/><path d="M16 26V16M24 26V12M32 26V16"/></svg>
+        <h3>Betonska dela</h3><p>Temelji, plošče, škarpe, dovozi.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EKIPA ===== -->
+<section class="ekipa" id="ekipa">
+  <div class="wrap">
+    <div class="raz">
+      <div class="oz">Ekipa</div>
+      <h2>Oče in sin.<br>Dva para rok, ena beseda.</h2>
+      <p class="lead">Za vsakim delom stojita Dušan in Jaka Pšajd. Dogovarjate se neposredno z njima – od prvega klica in ogleda do predaje ključev.</p>
+    </div>
+    <div class="clani raz">
+      <article class="clan">
+        <div class="slika"><span class="mono">01</span>
+          <svg viewBox="0 0 200 220" aria-hidden="true"><path d="M20 220c0-52 36-82 80-82s80 30 80 82z" fill="#3a3f45"/><path d="M78 140h44v18a22 22 0 0 1-44 0z" fill="#c9a07c"/><ellipse cx="100" cy="98" rx="38" ry="44" fill="#d8ae88"/><path d="M58 86c0-34 22-46 42-46s42 12 42 46c-10-8-22-12-42-12s-32 4-42 12z" fill="#F5B820"/><rect x="54" y="80" width="92" height="10" rx="5" fill="#d9a514"/><path d="M90 178h20v42H90z" fill="#F5B820" opacity=".9"/></svg>
+        </div>
+        <div class="txt"><h3>Dušan Pšajd</h3><span>Nosilec dejavnosti · oče</span></div>
+      </article>
+      <article class="clan">
+        <div class="slika"><span class="mono">02</span>
+          <svg viewBox="0 0 200 220" aria-hidden="true"><path d="M20 220c0-52 36-82 80-82s80 30 80 82z" fill="#2d3238"/><path d="M80 140h40v18a20 20 0 0 1-40 0z" fill="#d2a882"/><ellipse cx="100" cy="98" rx="36" ry="42" fill="#e0b590"/><path d="M60 86c0-34 22-46 40-46s40 12 40 46c-10-8-22-12-40-12s-30 4-40 12z" fill="#eceae6"/><rect x="56" y="80" width="88" height="10" rx="5" fill="#cfccc6"/><path d="M90 178h20v42H90z" fill="#F5B820" opacity=".9"/></svg>
+        </div>
+        <div class="txt"><h3>Jaka Pšajd</h3><span>Sin</span></div>
+      </article>
+      <p class="opomba">Ilustraciji – tu bosta fotografiji Dušana in Jake.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="zakaj-m raz" style="grid-column:1/-1">
+      <div class="zk"><b>01</b><h3>Družinska ekipa</h3><p>Oče in sin – dogovarjate se z ljudmi, ki stojijo za delom.</p></div>
+      <div class="zk"><b>02</b><h3>Vse na enem mestu</h3><p>Ni vam treba usklajevati petih različnih mojstrov.</p></div>
+      <div class="zk"><b>03</b><h3>Jasna ponudba</h3><p>Po ogledu veste, kaj je zajeto in kaj ne.</p></div>
+      <div class="zk"><b>04</b><h3>Pospravljeno</h3><p>Ko končamo, za sabo počistimo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== POTEK ===== -->
+<section class="potek" id="potek">
+  <div class="wrap">
+    <div class="raz"><div class="oz">Potek dela</div><h2>Od klica do ključev.</h2></div>
+    <div class="koraki raz">
+      <div class="korak"><h3>Klic ali SMS</h3><p>Na kratko opišete, kaj potrebujete in kje.</p></div>
+      <div class="korak"><h3>Ogled</h3><p>Pridemo pogledat, izmerimo in svetujemo.</p></div>
+      <div class="korak"><h3>Ponudba</h3><p>Dobite ponudbo in okviren termin začetka.</p></div>
+      <div class="korak"><h3>Izvedba</h3><p>Delamo po dogovoru in vas sproti obveščamo.</p></div>
+      <div class="korak"><h3>Predaja</h3><p>Skupaj pregledamo delo, počistimo in predamo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PODROČJE ===== -->
+<section class="podrocje" id="podrocje">
+  <div class="wrap">
+    <div class="raz">
+      <div class="oz">Kje delamo</div>
+      <h2>Doma na Ptuju.<br>Na delu povsod.</h2>
+      <p class="mut" style="margin-top:22px;max-width:480px">Večino del opravimo na Ptuju in v okolici, za večje projekte gremo tudi dlje – po dogovoru kjerkoli po Sloveniji.</p>
+      <div class="kraji"><span>Ptuj</span><span>Kidričevo</span><span>Hajdina</span><span>Markovci</span><span>Videm</span><span>Gorišnica</span><span>Ormož</span><span>Slovenska Bistrica</span><span>Maribor</span><span>+ po dogovoru</span></div>
+    </div>
+    <div class="zemljevid raz">
+      <svg viewBox="0 0 520 330" role="img" aria-label="Zemljevid Slovenije z označenim Ptujem" style="overflow:hidden">
+        <defs>
+          <pattern id="pike" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.25" fill="#4a5058"/></pattern>
+          <filter id="senca" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".55"/></filter>
+          <radialGradient id="sij"><stop offset="0" stop-color="#F5B820" stop-opacity=".22"/><stop offset="1" stop-color="#F5B820" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g fill="#23272c" stroke="#3a3f46" stroke-width="1">
+          <path d="M-772.5,207.0L-768.3,211.3L-758.4,215.8L-732.6,209.6L-716.7,203.8L-705.0,197.3L-697.9,198.6L-672.6,208.0L-664.2,203.1L-645.9,190.4L-643.1,183.6L-629.0,163.1L-628.5,158.2L-634.6,145.1L-632.7,142.5L-614.9,129.0L-606.0,117.2L-596.6,109.4L-590.1,109.4L-588.2,112.0L-587.3,117.6L-588.2,140.2L-585.4,147.0L-571.3,163.4L-561.5,172.5L-538.5,178.7L-537.5,182.0L-543.6,194.0L-529.6,208.7L-527.2,219.1L-520.6,225.2L-511.7,222.3L-508.9,216.5L-512.2,206.7L-515.0,196.3L-514.6,190.4L-511.7,183.6L-505.6,174.2L-488.3,151.9L-482.2,139.5L-480.8,119.5L-480.8,103.8L-475.2,99.8L-463.0,102.8L-459.2,102.5L-457.3,112.3L-452.2,127.7L-446.1,135.6L-439.5,137.6L-431.5,137.6L-412.3,128.1L-399.6,124.1L-392.6,125.1L-388.4,131.7L-379.0,148.7L-373.8,150.3L-367.7,148.4L-365.4,145.7L-367.7,139.2L-370.1,125.1L-373.8,114.0L-378.5,109.0L-379.5,102.1L-376.7,90.3L-373.4,80.1L-366.8,77.5L-358.8,76.2L-349.0,86.7L-337.3,90.3L-328.3,89.6L-326.9,83.4L-327.4,76.5L-332.6,67.9L-331.6,54.4L-325.5,29.6L-322.2,31.6L-309.1,31.9L-294.6,33.3L-285.7,43.5L-276.8,46.8L-263.6,47.8L-255.2,46.5L-251.0,42.8L-245.8,30.9L-236.9,16.0L-222.3,8.8L-198.0,7.1L-185.3,4.4L-172.6,4.8L-163.2,7.1L-153.4,6.8L-128.1,-3.4L-101.8,-11.7L-98.1,-10.4L-97.6,-7.4L-102.3,-1.4L-107.0,6.8L-103.7,16.4L-89.1,35.2L-81.2,49.8L-73.2,60.7L-61.5,66.3L-46.0,69.9L-32.9,71.2L-18.8,75.2L28.0,85.4L51.9,88.0L70.2,88.7L97.4,95.2L94.6,106.1L89.5,108.7L79.6,115.3L68.4,123.8L58.5,133.6L55.7,144.1L58.5,151.0L61.3,153.3L65.1,151.3L70.2,152.6L77.3,156.2L88.5,160.1L89.0,163.7L86.6,168.3L77.7,176.4L69.8,185.9L68.8,191.4L69.8,195.7L72.6,198.3L84.3,197.0L86.2,200.5L80.5,224.3L82.4,228.5L92.7,232.4L100.2,237.9L114.3,253.1L120.4,265.4L116.2,269.3L107.3,271.6L100.2,270.3L108.2,262.8L88.1,236.3L79.1,236.3L66.9,247.6L33.2,235.9L26.6,240.8L21.9,249.9L10.2,261.2L-6.1,266.1L-24.9,278.3L-44.1,287.1L-59.1,293.8L-67.6,292.5L-54.0,278.3L-60.1,278.0L-77.9,288.0L-88.2,296.7L-91.5,310.9L-94.8,334.7L-86.8,340.8L-72.7,371.9L-55.8,385.0L-59.1,397.8L-63.3,407.7L-73.7,416.3L-82.6,409.9L-87.7,409.9L-91.5,430.3L-84.0,483.6L-72.3,521.3L-60.5,537.4L-33.8,562.9L-5.7,576.0L44.9,618.7L72.6,631.8L79.6,639.3L96.5,671.7L111.0,709.3L126.5,767.8L137.8,796.7L160.3,829.0L207.2,875.2L249.4,909.1L288.8,929.8L319.8,933.4L392.5,928.9L405.1,930.7L418.7,936.5L421.5,950.7L416.8,960.4L401.4,970.4L385.9,984.4L384.0,1003.4L398.5,1016.7L468.9,1051.9L540.7,1081.4L563.2,1096.4L589.0,1119.7L651.8,1151.6L662.1,1167.1L700.6,1200.1L717.5,1225.9L720.8,1245.8L712.8,1265.6L709.0,1279.7L702.5,1293.9L686.1,1288.6L667.8,1274.1L640.1,1215.9L589.4,1209.9L579.1,1205.5L560.8,1195.4L559.9,1188.9L555.2,1180.5L551.0,1177.6L531.3,1175.8L518.2,1185.3L502.2,1207.9L484.4,1240.1L466.1,1287.4L465.2,1306.2L475.0,1324.7L504.5,1335.0L527.1,1351.4L542.1,1368.4L543.5,1409.3L550.0,1432.6L540.2,1445.7L521.0,1442.5L495.6,1450.9L477.3,1465.8L469.8,1480.0L471.7,1517.0L468.0,1530.9L433.7,1557.4L415.9,1584.4L411.2,1595.6L404.6,1608.6L361.0,1608.8L351.2,1593.1L350.7,1569.8L358.2,1555.4L374.2,1548.5L384.5,1518.5L381.2,1496.8L387.8,1487.2L393.4,1480.5L405.6,1476.5L422.9,1472.7L424.3,1442.2L411.2,1428.3L406.5,1409.0L400.0,1372.8L377.9,1326.8L366.2,1285.6L357.3,1265.3L343.2,1254.3L317.9,1254.6L305.2,1251.7L260.2,1222.7L257.4,1218.2L257.4,1210.8L264.9,1199.0L260.2,1183.5L254.6,1168.6L246.1,1155.8L236.3,1149.3L216.1,1153.4L209.1,1156.4L196.4,1155.2L186.5,1160.9L180.9,1161.2L196.4,1138.8L192.2,1133.7L176.7,1124.5L155.6,1123.0L150.0,1121.8L146.2,1127.8L142.5,1124.5L142.9,1114.6L118.1,1069.7L101.7,1051.3L93.7,1048.0L78.7,1051.9L53.3,1043.8L38.3,1042.0L30.4,1044.1L17.7,1049.8L11.6,1046.2L9.3,1040.2L-13.2,1021.2L-41.8,1010.7L-97.1,951.0L-114.0,928.6L-149.2,903.9L-171.2,867.6L-189.5,854.4L-215.8,843.7L-221.9,844.9L-229.9,848.9L-235.9,849.5L-240.6,844.9L-235.9,840.0L-230.3,837.9L-232.2,824.1L-262.2,787.8L-280.0,776.4L-284.7,769.0L-288.5,759.1L-292.2,753L-300.7,748.9L-307.7,749.9L-317.6,747.4L-317.1,729.8L-315.2,716.4L-316.6,705.0L-326.0,675.1L-342.9,649.6L-352.3,588.6L-360.2,571.3L-378.5,558.1L-419.8,543.7L-477.0,503.9L-489.2,503.3L-523.9,487.8L-545.5,485.2L-573.2,498.8L-606.9,537.0L-634.6,576.4L-644.5,584.2L-679.6,597.7L-711.1,604.0L-711.5,593.9L-712.5,586.4L-707.3,577.9L-698.4,568.2L-690.4,555.6L-687.2,546.8L-688.6,540.8L-692.3,532.0L-697.5,531.4L-727.0,538.6L-734.1,536.7L-756.1,525.4L-779.6,510.9L-788.5,500.7L-791.7,490.6L-789.4,484.0L-791.3,477.6L-796.0,469.1L-791.7,459.2L-784.2,446.8L-780.5,438.6L-774.4,436.4L-771.6,431.3L-776.3,410.9L-779.1,407.7L-783.3,405.1L-789.9,404.8L-801.1,400.7L-809.6,393.6L-811.4,384.0L-815.7,375.1L-823.2,366.5L-823.6,357.5L-815.7,352.7L-803.9,352.4L-796.0,354.3L-777.7,339.5L-771.1,338.2L-765.0,335.0L-760.3,314.8L-756.1,308.6L-755.2,305.1L-758.9,300.9L-773.5,286.4L-780.5,271.6L-790.8,255.1L-800.7,247.6L-802.5,241.8L-803.0,234.3L-800.7,228.2L-783.3,218.1ZM-66.6,935.9L-66.6,934.6L-68.0,934.6L-68.0,935.6L-68.0,936.2ZM-60.5,579.8L-56.8,570.4L-58.2,563.8L-66.6,565.1L-72.3,573.5L-68.5,581.1ZM-333.0,766.8L-328.8,773.6L-328.3,777.6L-331.2,782.3L-329.8,792.4L-341.0,783.8L-357.4,788.1L-367.3,787.2L-370.1,779.8L-367.7,775.2L-352.3,774.2L-347.1,772.1L-337.7,773.0ZM128.4,1142.7L122.8,1144.2L119.5,1142.4L117.6,1139.7L119.9,1133.2L131.7,1137.0L131.2,1140.6ZM-117.3,1802.6L-123.4,1804.3L-131.8,1798.9L-132.3,1791.0L-130.9,1788.5L-120.6,1792.2L-117.8,1799.5ZM341.8,1562.3L332.9,1581.3L328.7,1588.5L297.2,1634.3L294.0,1644.9L291.6,1656.4L288.3,1666.4L284.1,1676.1L279.9,1688.0L280.4,1701.7L282.2,1708.2L286.0,1712.8L292.1,1716.8L296.8,1723.0L289.3,1729.0L297.7,1740.3L304.3,1747.1L305.2,1754.0L305.2,1760.8L291.1,1773.8L285.5,1780.6L281.8,1789.3L280.4,1798.1L281.8,1806.0L281.3,1813.9L267.2,1812.8L252.2,1808.0L237.7,1810.2L216.6,1800.9L209.1,1799.5L202.0,1795.8L184.2,1767.5L170.1,1755.4L155.1,1746.0L139.6,1745.4L124.2,1746.6L110.6,1740.9L82.9,1721.6L53.3,1706.0L40.7,1696.0L35.1,1689.2L28.5,1684.6L11.6,1680.0L-3.8,1669.5L-10.3,1668.9L-25.4,1670.1L-32.9,1669.5L-40.4,1665.8L-55.4,1653.2L-64.8,1636.1L-67.1,1628.6L-60.5,1608.8L-52.6,1590.2L-45.5,1584.7L-37.5,1581.0L-32.4,1575.2L-28.2,1568.6L-13.2,1588.2L-6.1,1593.1L0.3,1591.9L12.5,1585.0L13.5,1577.3L27.1,1567.2L44.0,1567.2L51.9,1568.9L56.2,1577.8L62.7,1580.4L70.2,1581.9L95.1,1598.8L102.1,1601.4L109.2,1602.0L128.4,1594.8L142.9,1592.2L173.9,1595.9L190.8,1591.6L202.5,1591.3L219.4,1584.7L232.5,1573.8L239.5,1571.2L246.6,1570.4L264.4,1570.9L282.2,1573.5L289.7,1570.9L295.8,1563.7L303.3,1560.6L311.3,1562.9L331.9,1550.5L340.9,1549.9L349.3,1554.5ZM-432.5,1112.5L-425.9,1123.6L-411.4,1168.6L-410.0,1178.2L-412.8,1188.3L-416.5,1195.1L-431.1,1217.6L-428.7,1236.3L-423.6,1247.8L-422.6,1260.5L-425.4,1276.5L-434.3,1372.8L-438.6,1389.8L-441.4,1404.4L-451.2,1409.0L-464.4,1404.1L-480.3,1395.9L-487.8,1396.5L-495.3,1399.4L-501.4,1396.8L-507.5,1392.1L-511.7,1425.1L-519.2,1438.4L-530.0,1446.9L-540.8,1447.5L-551.6,1444.6L-560.5,1444.6L-567.6,1438.4L-573.2,1427.4L-581.6,1413.7L-590.5,1397.7L-591.5,1383.3L-592.9,1351.4L-590.5,1344.4L-586.8,1337.7L-584.9,1323.3L-586.3,1310.6L-583.5,1306.2L-578.3,1310.6L-574.6,1309.2L-575.1,1302.7L-573.6,1290.9L-580.7,1280.9L-591.9,1277.7L-592.9,1267.3L-591.9,1257.0L-585.8,1250.2L-584.0,1241.3L-583.5,1213.5L-591.9,1203.4L-594.8,1188.0L-599.0,1178.2L-606.5,1168.0L-614.9,1160.0L-620.6,1152.2L-621.5,1131.7L-618.7,1114.3L-615.9,1107.1L-613.0,1108.0L-604.6,1116.7L-597.6,1118.5L-584.0,1120.6L-570.4,1117.9L-553.9,1110.1L-538.0,1100.9L-515.0,1073.0L-500.9,1067.6L-493.4,1060.1L-491.1,1050.1L-485.0,1047.7L-478.0,1057.4L-469.1,1058.3L-455.5,1066.1L-449.8,1073.9L-444.7,1082.9L-440.0,1086.8L-434.8,1089.2L-433.9,1091.3L-438.1,1093.4L-442.8,1103.8L-440.0,1106.8ZM-582.6,1421.0L-590.1,1437.6L-598.0,1425.9L-598.5,1415.7L-597.1,1412.8L-587.7,1417.2ZM-607.9,1085.3L-612.1,1093.1L-618.2,1092.5L-615.9,1086.8L-610.2,1075.1L-603.2,1071.2L-600.4,1074.5L-603.7,1081.4Z"/><path d="M-446.1,-47.7L-435.3,-71.0L-433.4,-85.4L-442.8,-94.1L-446.5,-96.4L-443.3,-98.4L-430.1,-96.8L-421.7,-101.8L-417.0,-106.5L-405.3,-101.8L-388.4,-92.8L-379.9,-86.7L-376.7,-82.0L-374.8,-78.0L-375.7,-71.3L-372.0,-68.7L-364.0,-67.7L-358.4,-65.7L-360.2,-56.7L-360.7,-49.3L-353.2,-50.3L-343.8,-56.0L-336.3,-66.0L-332.1,-76.0L-328.3,-99.8L-327.4,-101.8L-321.8,-99.8L-298.8,-101.1L-288.0,-96.4L-270.7,-95.8L-271.1,-92.1L-267.8,-86.1L-260.3,-77.7L-256.6,-72.3L-248.6,-71.3L-236.4,-74.4L-229.4,-77.4L-226.6,-75.4L-215.3,-77.4L-205.5,-84.0L-203.1,-89.4L-192.8,-93.1L-179.7,-101.5L-160.9,-107.8L-99.9,-114.9L-97.6,-120.2L-98.5,-132.3L-96.6,-134.0L-89.1,-131.0L-76.5,-128.3L-67.1,-123.9L-61.0,-118.2L-55.4,-118.2L-46.5,-121.9L-34.7,-124.6L-23.5,-118.9L-20.2,-112.5L-22.1,-109.2L-22.1,-104.1L-18.3,-100.1L-9.4,-93.1L2.2,-87.1L8.3,-87.7L10.2,-93.4L12.5,-107.2L13.5,-121.9L10.7,-130.3L4.6,-132.3L-2.8,-133.0L-7.1,-134.7L-5.7,-139.4L0.3,-151.5L0.3,-167.4L-13.2,-185.9L-24.9,-203.5L-24.9,-209.6L-17.8,-220.1L-7.1,-228.6L16.8,-242.5L24.7,-245.2L34.1,-247.6L48.2,-253.4L55.2,-259.5L59.4,-265.6L66.0,-299.4L67.9,-300.8L69.8,-302.8L94.1,-291.2L96.5,-292.9L100.7,-295.0L108.7,-303.9L110.1,-310.4L110.1,-323.4L111.0,-335.4L112.4,-339.2L116.2,-337.8L126.5,-331.6L135.0,-324.4L142.9,-306.6L161.2,-302.2L184.2,-301.5L192.6,-309.3L200.1,-311.4L208.6,-309.0L226.4,-306.3L228.8,-320.3L239.1,-335.4L243.8,-340.5L256.9,-340.2L260.2,-351.2L263.0,-382.1L265.8,-385.6L275.7,-384.9L285.0,-379.4L287.9,-374.6L293.0,-375.2L299.6,-378.3L307.1,-380.1L319.3,-377.0L345.1,-362.9L358.2,-357.7L366.7,-358.7L374.2,-358.4L404.6,-336.7L425.8,-333.7L445.0,-333.7L451.1,-340.2L459.5,-345.7L468.0,-345.0L475.5,-342.2L490.0,-332.6L496.6,-330.2L505.5,-328.9L512.1,-326.8L518.2,-310.4L521.4,-305.9L520.5,-303.9L520.0,-296.7L514.9,-287.1L509.7,-275.2L509.7,-264.3L523.8,-227.2L536.4,-204.9L538.8,-196.4L546.8,-190.0L538.8,-181.5L537.4,-169.4L532.7,-164.0L531.3,-157.2L533.2,-150.8L533.2,-142.8L536.0,-132.0L523.8,-129.6L509.7,-130.0L504.5,-129.3L499.4,-126.3L494.7,-128.0L481.6,-138.1L474.1,-140.4L468.9,-139.7L465.2,-135.4L458.1,-129.6L452.0,-125.6L453.4,-121.9L480.6,-112.9L485.3,-98.8L480.2,-87.4L478.3,-81.7L471.7,-77.4L464.2,-73.3L454.8,-72.3L453.9,-66.3L457.2,-48.3L454.4,-44.3L451.5,-38.7L454.4,-23.7L460.0,-22.7L461.4,-19.4L460.5,-13.4L459.1,-7.1L457.2,-0.1L456.2,2.8L452.5,4.4L440.3,3.5L430.0,9.4L409.3,30L401.8,33.6L393.9,41.9L394.3,60.0L393.4,61.7L391.5,65.3L366.7,59.0L365.7,59.0L349.3,61.3L338.0,69.9L324.0,74.5L294.9,71.9L266.8,75.2L260.2,77.5L252.7,79.1L246.1,83.7L241.9,90.6L235.3,99.2L225.0,106.1L214.2,111.3L211.9,115.6L208.1,117.9L202.0,114.6L197.3,114.9L191.2,112.6L171.5,110.3L149.5,106.4L139.2,102.5L127.4,99.5L114.8,96.9L103.1,96.2L97.4,95.2L70.2,88.7L51.9,88.0L28.0,85.4L-18.8,75.2L-32.9,71.2L-46.0,69.9L-61.5,66.3L-73.2,60.7L-81.2,49.8L-89.1,35.2L-103.7,16.4L-107.0,6.8L-102.3,-1.4L-97.6,-7.4L-98.1,-10.4L-101.8,-11.7L-128.1,-3.4L-153.4,6.8L-163.2,7.1L-172.6,4.8L-185.3,4.4L-198.0,7.1L-222.3,8.8L-236.9,16.0L-245.8,30.9L-251.0,42.8L-255.2,46.5L-263.6,47.8L-276.8,46.8L-285.7,43.5L-294.6,33.3L-309.1,31.9L-322.2,31.6L-325.5,29.6L-325.1,23.3L-330.2,10.7L-339.1,6.8L-361.2,30.3L-367.3,32.3L-385.1,26.0L-400.6,16.0L-402.0,8.8L-404.8,2.5L-417.9,-3.1L-433.9,-6.7L-439.0,-6.7L-437.2,-10.4L-435.3,-16.4L-436.7,-21.0L-440.4,-26.0L-442.3,-31.3L-442.8,-36.7L-444.2,-40.7L-444.7,-44.7Z"/><path d="M1195.9,-268.0L1208.6,-269.7L1209.0,-269.4L1211.8,-268.4L1213.7,-259.2L1214.2,-258.8L1217.5,-252.7L1220.3,-244.6L1224.5,-238.8L1233.9,-236.4L1246.6,-228.9L1254.5,-215.0L1266.7,-208.9L1267.7,-208.9L1270.0,-209.6L1278.9,-209.9L1280.8,-207.2L1287.8,-200.5L1290.6,-194.4L1289.2,-188.3L1290.2,-180.9L1293.0,-178.5L1289.7,-173.8L1267.2,-149.8L1258.3,-143.4L1252.2,-142.1L1242.8,-144.4L1233.4,-142.8L1224.5,-137.4L1216.5,-136.0L1210.9,-129.6L1202.9,-116.9L1193.6,-105.8L1183.7,-98.8L1178.5,-92.8L1178.1,-71.7L1172.9,-65.7L1165.9,-59.7L1161.7,-54.3L1150.9,-22.4L1142.4,-12.0L1134.9,-4.4L1133.5,2.8L1133.5,11.1L1124.6,27.3L1112.9,44.2L1110.5,51.1L1113.3,60.3L1102.1,71.2L1095.5,76.2L1090.4,78.8L1087.1,85.4L1081.5,101.8L1082.9,109.0L1082.9,115.6L1073.5,119.5L1070.7,127.1L1068.3,135.9L1064.6,140.2L1053.8,147.7L1027.5,144.4L1017.2,147.0L1014.4,152.3L1013.9,156.8L1010.6,160.8L1004.5,166.0L998.0,168.3L984.4,162.1L954.8,168.3L949.7,172.8L945.4,169.6L939.3,166.6L909.8,163.1L898.1,166.0L882.1,164.7L868.0,161.4L857.3,164.0L847.4,176.8L842.7,181.3L839.0,183.9L831.0,187.8L824.0,192.7L815.0,196.3L807.1,195.7L799.1,190.1L796.8,191.4L793.9,196.6L790.2,200.9L778.5,206.1L775.6,206.1L775.2,206.1L766.3,210.0L751.7,212.2L744.2,210.6L731.1,228.2L727.3,231.4L714.7,236.9L704.4,239.5L695.4,237.2L692.2,237.2L652.8,236.3L632.6,232.4L619.5,225.6L610.5,218.1L606.3,209.3L596.5,204.4L580.5,202.5L567.9,194.0L559.0,179.0L546.8,167.0L531.8,158.2L519.6,145.7L510.6,129.4L494.7,114.9L471.2,101.8L464.2,99.2L462.8,94.9L451.5,78.8L446.9,72.9L447.3,65.0L445.0,60.3L440.8,57.0L438.4,45.5L437.5,36.9L434.2,31.3L409.3,30L430.0,9.4L440.3,3.5L452.5,4.4L456.2,2.8L457.2,-0.1L459.1,-7.1L460.5,-13.4L461.4,-19.4L460.0,-22.7L454.4,-23.7L451.5,-38.7L454.4,-44.3L457.2,-48.3L453.9,-66.3L454.8,-72.3L464.2,-73.3L471.7,-77.4L478.3,-81.7L480.2,-87.4L485.3,-98.8L480.6,-112.9L453.4,-121.9L452.0,-125.6L458.1,-129.6L465.2,-135.4L468.9,-139.7L474.1,-140.4L481.6,-138.1L494.7,-128.0L499.4,-126.3L504.5,-129.3L509.7,-130.0L523.8,-129.6L536.0,-132.0L533.2,-142.8L533.2,-150.8L531.3,-157.2L532.7,-164.0L537.4,-169.4L538.8,-181.5L546.8,-190.0L550.0,-191.0L563.6,-189.6L566.5,-187.6L568.8,-186.9L589.9,-167.0L610.1,-151.8L626.5,-144.1L650.9,-143.4L676.7,-142.8L719.8,-145.5L752.2,-147.5L754.1,-151.2L759.2,-160.3L755.0,-168.0L755.5,-176.8L760.6,-189.0L776.6,-198.8L822.6,-202.8L848.8,-210.3L852.6,-220.4L861.5,-230.3L869.5,-232.3L880.2,-227.6L893.4,-219.1L905.1,-214.3L911.7,-217.4L935.1,-232.0L961.9,-246.6L980.1,-285.8L982.0,-291.9L1002.2,-296.4L1031.3,-295.7L1046.3,-290.5L1057.1,-287.8L1073.9,-288.5L1098.3,-297.0L1107.3,-296.7L1114.3,-290.9L1121.8,-285.8L1126.9,-279.3L1130.7,-270.4L1133.0,-267.4L1136.3,-262.6L1142.4,-256.5L1148.5,-254.8L1193.1,-265.6Z"/><path d="M81.5,283.5L86.2,290.9L120.9,300L127.9,296.1L132.6,290.0L132.6,286.1L135.4,284.8L147.6,290.9L157.5,289.3L173.4,289.0L184.7,290.0L192.2,285.4L202.5,269.0L206.2,259.6L210.5,257.3L213.8,258.6L215.6,266.1L221.3,273.5L232.0,285.1L240.0,290.6L247.1,292.9L253.6,288.0L261.1,286.7L281.3,295.8L298.2,297.4L310.8,292.9L309.4,286.1L304.7,279.0L303.8,271.9L304.7,265.7L313.2,259.6L312.7,257.0L302.4,246.0L302.9,243.4L325.8,231.1L348.4,224.3L351.6,219.1L354.0,211.3L354.9,196.3L353.5,184.3L344.6,172.8L344.1,167.0L346.0,161.1L349.8,155.5L358.7,153.3L369.0,149.3L377.4,144.8L388.2,141.2L397.1,135.9L405.6,123.5L410.7,121.5L426.7,123.1L430.0,120.2L428.1,102.1L430.9,97.5L436.5,94.9L438.9,92.6L453.0,94.6L464.2,99.2L471.2,101.8L494.7,114.9L510.6,129.4L519.6,145.7L531.8,158.2L546.8,167.0L559.0,179.0L567.9,194.0L580.5,202.5L596.5,204.4L606.3,209.3L610.5,218.1L619.5,225.6L632.6,232.4L652.8,236.3L692.2,237.2L695.4,237.2L704.4,239.5L714.7,236.9L727.3,231.4L731.1,228.2L744.2,210.6L751.7,212.2L766.3,210.0L775.2,206.1L775.6,206.1L775.2,210.6L774.2,218.4L767.2,223.9L774.2,236.9L781.3,257.6L777.1,268.0L781.7,275.8L795.3,281.6L796.3,283.8L792.1,286.1L788.8,292.9L788.8,305.4L800.0,317.0L823.5,328.0L831.0,329.6L833.8,333.7L837.6,336.6L839.9,339.8L840.4,344.3L838.5,347.2L827.2,348.2L814.6,348.2L805.7,343.0L805.2,346.9L804.7,351.1L796.3,354.0L801.0,384.0L799.1,392.7L795.8,395.6L793.0,394.3L789.2,394.0L787.4,396.8L788.8,403.2L780.3,403.9L766.7,400.7L760.2,394.9L759.2,388.8L759.2,383.4L755.0,374.1L744.2,364.8L721.2,363.2L712.8,360.4L704.4,356.8L695.0,354.3L686.1,354.6L675.7,357.2L657.0,353.0L650.9,358.4L641.5,364.8L633.1,364.8L617.1,350.1L612.4,349.1L598.4,356.5L592.7,356.8L588.5,354.6L569.7,348.8L561.3,347.9L554.7,350.4L543.9,347.5L516.7,328.0L500.3,342.7L466.1,339.2L456.2,349.1L444.5,368.4L435.1,377.7L427.2,374.1L417.8,365.8L400.9,344.3L392.5,340.2L382.6,339.2L374.2,341.8L369.5,346.3L366.2,377.7L362.9,405.4L362.9,422.3L381.7,437.6L403.7,464.0L410.7,467.2L414.0,475.7L419.2,497.9L424.8,522.9L436.1,539.2L446.4,550.9L458.6,561.3L474.1,577.6L486.7,595.2L490.0,601.8L514.4,625.2L538.3,649.0L559.9,657.4L563.2,661.7L563.2,680.1L565.5,686.9L579.6,705.9L608.7,733.8L612.0,740.3L612.9,744.9L611.0,748.6L603.5,752.3L597.4,748.3L570.2,721.1L544.4,703.7L514.9,671.4L475.5,658.6L448.3,644.3L432.3,646.5L414.0,650.8L403.2,651.1L395.3,648.3L389.6,639.6L390.6,632.7L389.6,624.0L373.7,609.6L352.1,595.8L331.9,578.2L291.1,530.7L282.7,515.3L290.7,512.4L296.8,512.4L303.8,509.3L315.1,509.3L328.2,512.4L316.5,502.3L301.9,492.2L264.4,451.9L253.1,433.2L251.7,412.5L254.6,384.4L248.0,364.2L218.9,337.9L208.1,324.1L187.0,316.1L177.2,316.7L171.5,327.0L167.3,349.8L148.6,379.6L142.0,392.7L132.1,409.3L123.7,410.6L118.5,409.0L103.1,380.9L88.1,359.1L86.2,349.1L84.8,336.3L73.5,290.0ZM482.0,742.1L506.0,747.1L523.8,744.6L539.7,747.7L549.6,753.6L551.9,756.3L538.8,756.7L524.2,754.2L507.8,760.1L493.3,757.0L487.7,753.3L483.9,748.6ZM552.9,718.9L543.5,720.8L485.8,719.5L468.9,715.8L450.1,706.2L445.9,703.4L465.2,700.6L482.5,703.4L488.1,710.2L535.5,715.8ZM499.4,693.2L478.8,693.5L460.9,690.4L452.0,684.8L453.0,680.1L455.8,672.3L475.5,673.3L506.0,678.9L513.0,685.4L511.1,688.2ZM296.8,550.6L299.1,556.9L282.7,544.9L276.6,536.7L275.2,533.3ZM241.9,383.4L225.9,387.2L218.4,380.2L216.6,374.5L203.0,372.5L195.0,364.5L193.6,361.0L204.8,352.0L210.9,337.6L218.4,346.3L227.8,362.6L233.0,367.1ZM244.7,423.6L248.0,431.6L235.8,424.3L225.0,421.4L222.7,416.0L224.1,411.5L226.4,407.0L234.9,407.7L236.3,412.1ZM291.1,500.7L287.9,505.8L279.4,496.6L271.9,490.3L266.3,483.0L255.5,473.5L251.7,462.7L235.8,440.8L233.0,434.8L241.4,443.7L248.0,449.4L253.6,450.7L267.7,464.6L281.8,482.7L298.2,498.2L294.4,498.8ZM291.6,576.0L293.5,578.6L293.0,580.4L286.5,577.9L284.6,578.6L252.7,538.9L249.4,531.4L260.7,540.5ZM315.1,566.6L324.0,580.1L315.5,577.3L307.1,568.8L301.9,560.0ZM200.1,441.8L199.2,448.8L191.2,439.9L187.0,423.6L177.2,397.5L175.8,390.1L180.9,382.8L180.9,375.4L173.9,352.4L179.5,348.8L183.3,348.2L184.7,364.2L188.0,373.5L197.3,384.7L195.5,403.2L197.3,429.7L199.2,435.4ZM606.8,782.6L624.2,794.6L572.1,778.9L578.2,777.3L583.8,777.0ZM714.7,819.5L714.7,826.2L719.8,833.6L725.0,841.9L701.1,825.3L678.6,806.6L634.9,777.6L603.5,770.5L560.8,747.1L533.2,738.7L543.9,736.9L556.1,736.9L621.8,768.1L614.3,759.7L623.7,756.7L631.7,758.8L636.8,769.0L647.1,775.8L663.5,787.5L673.9,796.4L697.3,812.7L702.9,814.9Z"/>
+        </g>
+        <g class="si-dvig" filter="url(#senca)">
+          <path d="M464.2,99.2L453.0,94.6L438.9,92.6L436.5,94.9L430.9,97.5L428.1,102.1L430.0,120.2L426.7,123.1L410.7,121.5L405.6,123.5L397.1,135.9L388.2,141.2L377.4,144.8L369.0,149.3L358.7,153.3L349.8,155.5L346.0,161.1L344.1,167.0L344.6,172.8L353.5,184.3L354.9,196.3L354.0,211.3L351.6,219.1L348.4,224.3L325.8,231.1L302.9,243.4L302.4,246.0L312.7,257.0L313.2,259.6L304.7,265.7L303.8,271.9L304.7,279.0L309.4,286.1L310.8,292.9L298.2,297.4L281.3,295.8L261.1,286.7L253.6,288.0L247.1,292.9L240.0,290.6L232.0,285.1L221.3,273.5L215.6,266.1L213.8,258.6L210.5,257.3L206.2,259.6L202.5,269.0L192.2,285.4L184.7,290.0L173.4,289.0L157.5,289.3L147.6,290.9L135.4,284.8L132.6,286.1L132.6,290.0L127.9,296.1L120.9,300L86.2,290.9L81.5,283.5L89.5,280L100.2,270.3L107.3,271.6L116.2,269.3L120.4,265.4L114.3,253.1L100.2,237.9L92.7,232.4L82.4,228.5L80.5,224.3L86.2,200.5L84.3,197.0L72.6,198.3L69.8,195.7L68.8,191.4L69.8,185.9L77.7,176.4L86.6,168.3L89.0,163.7L88.5,160.1L77.3,156.2L70.2,152.6L65.1,151.3L61.3,153.3L58.5,151.0L55.7,144.1L58.5,133.6L68.4,123.8L79.6,115.3L89.5,108.7L94.6,106.1L97.4,95.2L103.1,96.2L114.8,96.9L127.4,99.5L139.2,102.5L149.5,106.4L171.5,110.3L191.2,112.6L197.3,114.9L202.0,114.6L208.1,117.9L211.9,115.6L214.2,111.3L225.0,106.1L235.3,99.2L241.9,90.6L246.1,83.7L252.7,79.1L260.2,77.5L266.8,75.2L294.9,71.9L324.0,74.5L338.0,69.9L349.3,61.3L365.7,59.0L366.7,59.0L391.5,65.3L393.4,61.7L394.3,60.0L393.9,41.9L401.8,33.6L409.3,30L434.2,31.3L437.5,36.9L438.4,45.5L440.8,57.0L445.0,60.3L447.3,65.0L446.9,72.9L451.5,78.8L462.8,94.9Z" fill="#2a2e34"/>
+          <path d="M464.2,99.2L453.0,94.6L438.9,92.6L436.5,94.9L430.9,97.5L428.1,102.1L430.0,120.2L426.7,123.1L410.7,121.5L405.6,123.5L397.1,135.9L388.2,141.2L377.4,144.8L369.0,149.3L358.7,153.3L349.8,155.5L346.0,161.1L344.1,167.0L344.6,172.8L353.5,184.3L354.9,196.3L354.0,211.3L351.6,219.1L348.4,224.3L325.8,231.1L302.9,243.4L302.4,246.0L312.7,257.0L313.2,259.6L304.7,265.7L303.8,271.9L304.7,279.0L309.4,286.1L310.8,292.9L298.2,297.4L281.3,295.8L261.1,286.7L253.6,288.0L247.1,292.9L240.0,290.6L232.0,285.1L221.3,273.5L215.6,266.1L213.8,258.6L210.5,257.3L206.2,259.6L202.5,269.0L192.2,285.4L184.7,290.0L173.4,289.0L157.5,289.3L147.6,290.9L135.4,284.8L132.6,286.1L132.6,290.0L127.9,296.1L120.9,300L86.2,290.9L81.5,283.5L89.5,280L100.2,270.3L107.3,271.6L116.2,269.3L120.4,265.4L114.3,253.1L100.2,237.9L92.7,232.4L82.4,228.5L80.5,224.3L86.2,200.5L84.3,197.0L72.6,198.3L69.8,195.7L68.8,191.4L69.8,185.9L77.7,176.4L86.6,168.3L89.0,163.7L88.5,160.1L77.3,156.2L70.2,152.6L65.1,151.3L61.3,153.3L58.5,151.0L55.7,144.1L58.5,133.6L68.4,123.8L79.6,115.3L89.5,108.7L94.6,106.1L97.4,95.2L103.1,96.2L114.8,96.9L127.4,99.5L139.2,102.5L149.5,106.4L171.5,110.3L191.2,112.6L197.3,114.9L202.0,114.6L208.1,117.9L211.9,115.6L214.2,111.3L225.0,106.1L235.3,99.2L241.9,90.6L246.1,83.7L252.7,79.1L260.2,77.5L266.8,75.2L294.9,71.9L324.0,74.5L338.0,69.9L349.3,61.3L365.7,59.0L366.7,59.0L391.5,65.3L393.4,61.7L394.3,60.0L393.9,41.9L401.8,33.6L409.3,30L434.2,31.3L437.5,36.9L438.4,45.5L440.8,57.0L445.0,60.3L447.3,65.0L446.9,72.9L451.5,78.8L462.8,94.9Z" fill="url(#pike)" stroke="#8a9098" stroke-width="1.6" stroke-linejoin="round"/>
+        </g>
+        <circle cx="380.3" cy="114.3" r="90" fill="url(#sij)"/>
+        <circle cx="202.5" cy="182.7" r="3.5" fill="#7a8088"/>
+        <text x="211.5" y="186.7" fill="#7a8088" font-family="Space Grotesk" font-size="13">Ljubljana</text>
+        <circle cx="351" cy="88.8" r="3.5" fill="#7a8088"/>
+        <text x="342" y="92.8" fill="#7a8088" font-family="Space Grotesk" font-size="13" text-anchor="end">Maribor</text>
+        <circle cx="380.3" cy="114.3" r="12" fill="#F5B820" opacity=".35"><animate attributeName="r" values="10;34;10" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="380.3" cy="114.3" r="8" fill="#F5B820" stroke="#141619" stroke-width="2.5"/>
+        <text x="382.3" y="144.3" fill="#eceae6" font-family="Space Grotesk" font-weight="700" font-size="18" text-anchor="middle">Ptuj</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KONTAKT ===== -->
+<section class="kontakt" id="kontakt">
+  <div class="wrap">
+    <div>
+      <div class="oz">Kontakt</div>
+      <h2>Imate delo?<br>Pokličite.</h2>
+      <p class="lead">Najhitreje se dogovorimo po telefonu. Če se ne oglasimo, smo verjetno na gradbišču – pošljite nam SMS in vas pokličemo takoj, ko bo mogoče.</p>
+      <a class="tel-velik" href="tel:+38641371077">041 371 077</a>
+      <div class="cta">
+        <a class="btn btn-t" href="tel:+38641371077"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Pokliči</a>
+        <a class="btn btn-o btn-t2 sms-link" href="sms:+38641371077"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS</a>
+      </div>
+    </div>
+
+    <form class="sms" id="sms" onsubmit="return false">
+      <h3>Sestavite SMS v 20 sekundah</h3>
+      <p>Izberite, kaj potrebujete – sporočilo se odpre v vašem telefonu, pripravljeno za pošiljanje.</p>
+      <label>Kaj potrebujete?</label>
+      <div class="cipi" id="vrsta">
+        <button type="button">Montažna hiša</button><button type="button">Novogradnja</button><button type="button">Adaptacija</button><button type="button">Fasada</button><button type="button">Keramika</button><button type="button">Ometi</button><button type="button">Estrih</button><button type="button">Zidarska dela</button><button type="button">Beton</button><button type="button">Drugo</button>
+      </div>
+      <label for="kraj">Kraj</label>
+      <input id="kraj" placeholder="npr. Ptuj, Hajdina …" autocomplete="address-level2">
+      <label for="opis">Kratek opis (neobvezno)</label>
+      <textarea id="opis" placeholder="npr. kopalnica cca 6 m², nove ploščice"></textarea>
+      <label for="ime">Vaše ime</label>
+      <input id="ime" placeholder="Ime in priimek" autocomplete="name">
+      <div class="predogled" id="pred" aria-live="polite"></div>
+      <a class="btn btn-r sms-link" id="poslji" href="sms:+38641371077"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Odpri SMS</a>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="noga">
+      <div>
+        <a href="#" class="logo" style="margin-bottom:18px">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#F5B820"/><path d="M8 31h24M11 31V19.5L20 11.5l9 8V31" stroke="#0d0e10" stroke-width="3.2" fill="none" stroke-linejoin="round"/><path d="M17.5 31v-6.5h5V31" stroke="#0d0e10" stroke-width="2.6" fill="none"/></svg>
+          <span><b>PŠAJD</b><small>Gradbena dela</small></span>
+        </a>
+        <p>Montažne hiše in gradbena dela.<br>Dušan in Jaka Pšajd · Ptuj z okolico.</p>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <p><a href="tel:+38641371077">041 371 077</a><br>Klic ali SMS</p>
+        <p style="margin-top:10px">Maistrova ulica 26A<br>2250 Ptuj</p>
+      </div>
+      <div>
+        <h4>Podatki o podjetju</h4>
+        <dl>
+          <dt>Firma</dt><dd>Oblaganje tal in sten, Dušan Pšajd s.p.</dd>
+          <dt>Sedež</dt><dd>Maistrova ulica 26A, 2250 Ptuj</dd>
+          <dt>Matična št. (AJPES)</dt><dd>8592578000</dd>
+          <dt>ID za DDV</dt><dd>SI77406010</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="spodaj">
+      <span>© <span id="leto">2026</span> Dušan Pšajd s.p. · <a href="zasebnost.html">Zasebnost</a></span>
+      <span>Izdelal Naibaf Web Studio</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mob-klic">
+  <a class="btn btn-r" href="tel:+38641371077">Pokliči</a>
+  <a class="btn btn-o sms-link" href="sms:+38641371077" style="background:var(--bg)">SMS</a>
+</div>
+
+<script>
+(function(){
+  const TEL='+38641371077', $=id=>document.getElementById(id);
+  const izbrano=new Set();
+  function sestavi(){
+    const vr=[...izbrano].join(', ').toLowerCase();
+    const kraj=$('kraj').value.trim(), opis=$('opis').value.trim(), ime=$('ime').value.trim();
+    let t='Pozdravljeni, zanima me '+(vr||'gradbeno delo');
+    if(kraj) t+=' ('+kraj+')';
+    t+='.';
+    if(opis) t+=' '+opis.replace(/\s+/g,' ')+(/[.!?]$/.test(opis)?'':'.');
+    t+=' Prosim za klic ali ogled.';
+    if(ime) t+=' '+ime;
+    return t;
+  }
+  function osvezi(){
+    const t=sestavi(); $('pred').textContent=t;
+    document.querySelectorAll('.sms-link').forEach(a=>a.href='sms:'+TEL+'?&body='+encodeURIComponent(t));
+  }
+  $('vrsta').querySelectorAll('button').forEach(b=>{
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?izbrano.add(b.textContent):izbrano.delete(b.textContent);osvezi();});
+  });
+  ['kraj','opis','ime'].forEach(id=>$(id).addEventListener('input',osvezi));
+  osvezi();
+
+  const glava=$('glava');
+  const sc=()=>glava.classList.toggle('trd',scrollY>20); sc(); addEventListener('scroll',sc,{passive:true});
+  const burger=document.querySelector('.burger'), meni=$('meni');
+  burger.addEventListener('click',()=>{const o=meni.classList.toggle('odprt');burger.setAttribute('aria-expanded',o)});
+  meni.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{meni.classList.remove('odprt');burger.setAttribute('aria-expanded','false')}));
+
+  document.querySelectorAll('.st-k').forEach(k=>k.addEventListener('pointermove',e=>{const r=k.getBoundingClientRect();k.style.setProperty('--mx',(e.clientX-r.left)+'px');k.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+  const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vid');io.unobserve(x.target)}}),{threshold:.12});
+  document.querySelectorAll('.raz').forEach(el=>io.observe(el));
+  $('leto').textContent=new Date().getFullYear();
+})();
+</script>
+<script type="module" src="js/hisa.js"></script>
+</body>
+</html>
