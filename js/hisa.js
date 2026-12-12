@@ -467,6 +467,109 @@ const sam = new THREE.Group();
   sam.traverse(o => { if (o.isMesh) o.castShadow = true; }); }
 sam.position.set(6.4, 0, 7.4); sam.rotation.y = -2.4; scene.add(sam);
 
+// ---------- več detajlov okolice ----------
+const XP = 12, ZP = 11;                                   // rob parcele
+// lesena ograja z odprtino za dovoz
+{
+  const gs = [];
+  const steb = (x, z) => { const g = new THREE.BoxGeometry(.09, 1.15, .09); g.translate(x, .575, z); gs.push(g); };
+  const letev = (x1, z1, x2, z2, y) => { const len = Math.hypot(x2 - x1, z2 - z1); const g = new THREE.BoxGeometry(len, .07, .035); g.rotateY(-Math.atan2(z2 - z1, x2 - x1)); g.translate((x1 + x2) / 2, y, (z1 + z2) / 2); gs.push(g); };
+  for (const [x1, z1, x2, z2] of [[-XP, -ZP, XP, -ZP], [XP, -ZP, XP, ZP], [XP, ZP, 2.2, ZP], [-2.2, ZP, -XP, ZP], [-XP, ZP, -XP, -ZP]]) {
+    const len = Math.hypot(x2 - x1, z2 - z1), n = Math.ceil(len / 2);
+    for (let i = 0; i <= n; i++) steb(lerp(x1, x2, i / n), lerp(z1, z2, i / n));
+    letev(x1, z1, x2, z2, .45); letev(x1, z1, x2, z2, .95);
+  }
+  const ograja = new THREE.Mesh(THREE.mergeGeometries(gs), M(0x7a5c3e, { roughness: .95 }));
+  ograja.castShadow = ograja.receiveShadow = true; scene.add(ograja);
+}
+// cesta in tlakovan dovoz
+const cAsf = platnoTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#3a3b3d'; g.fillRect(0, 0, w, h); sum(g, w, h, 40000, .25, true, 1.4); sum(g, w, h, 20000, .3, false, 1.4); lise(g, w, h, 30, 60, .15);
+});
+const cesta = new THREE.Mesh(new THREE.PlaneGeometry(260, 6), M(0xffffff, { map: tex(cAsf, 60, 1.4), roughness: .85 }));
+cesta.rotation.x = -Math.PI / 2; cesta.position.set(0, .012, 15.5); cesta.receiveShadow = true; scene.add(cesta);
+for (let x = -120; x < 120; x += 6) { const c = new THREE.Mesh(new THREE.PlaneGeometry(3, .14), M(0xe8e4d8, { roughness: .6 })); c.rotation.x = -Math.PI / 2; c.position.set(x, .016, 15.5); scene.add(c); }
+const cTlak = platnoTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#7d776f'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 4; x++) { const l = 150 + rnd() * 40; g.fillStyle = `rgb(${l},${l - 6},${l - 14})`; g.fillRect(x * 64 + (y % 2) * 32 + 2, y * 32 + 2, 60, 28); }
+  sum(g, w, h, 6000, .2, false, 1.2);
+});
+const dovoz = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 8.4), M(0xffffff, { map: tex(cTlak, 2, 7), roughness: .9 }));
+dovoz.rotation.x = -Math.PI / 2; dovoz.position.set(0, .018, 8.6); dovoz.receiveShadow = true; scene.add(dovoz);
+// kup peska
+const cPesek = platnoTex(256, 256, (g, w, h) => { g.fillStyle = '#b39a72'; g.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { const l = 120 + rnd() * 100; g.fillStyle = `rgba(${l},${l - 20},${l - 50},.7)`; g.fillRect(rnd() * w, rnd() * h, 1.5, 1.5); } });
+const pesek = new THREE.Mesh(new THREE.ConeGeometry(1.5, 1, 28, 4), M(0xffffff, { map: tex(cPesek, 3, 1), bumpMap: tex(cPesek, 3, 1, false), bumpScale: 2, roughness: 1 }));
+{ const pos = pesek.geometry.attributes.position; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i); if (y < .49) { pos.setX(i, pos.getX(i) * (1 + (rnd() - .5) * .18)); pos.setZ(i, pos.getZ(i) * (1 + (rnd() - .5) * .18)); } } pesek.geometry.computeVertexNormals(); }
+pesek.position.set(8.8, .5, -2.6); pesek.scale.set(1, .75, 1.2); pesek.castShadow = pesek.receiveShadow = true; scene.add(pesek);
+const lopata = new THREE.Group();
+{ const r = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 1.1, 6), mat.les); r.position.y = .55; lopata.add(r);
+  const l = new THREE.Mesh(new THREE.BoxGeometry(.22, .28, .02), mat.kljuka); l.position.y = -.05; lopata.add(l); }
+lopata.position.set(8.0, .55, -2.2); lopata.rotation.set(.3, .4, .5); lopata.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(lopata);
+// palete opeke
+function paletaOpeke(x, z, r) {
+  const g = new THREE.Group();
+  const p = new THREE.Mesh(new THREE.BoxGeometry(1.1, .13, 1.1), mat.les); p.position.y = .065; g.add(p);
+  const k = new THREE.Mesh(new THREE.BoxGeometry(1.0, .9, 1.0), M(0xb4603d, { map: tex(cOpeka, 4, 7), bumpMap: tex(cOpeka, 4, 7, false), bumpScale: 1.5 })); k.position.y = .58; g.add(k);
+  const f = new THREE.Mesh(new THREE.BoxGeometry(1.02, .2, 1.02), M(0xdfe4e8, { transparent: true, opacity: .45, roughness: .2 })); f.position.y = .95; g.add(f);
+  g.position.set(x, 0, z); g.rotation.y = r; g.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); scene.add(g);
+}
+paletaOpeke(8.6, -6.3, .1); paletaOpeke(9.9, -6.0, -.15); paletaOpeke(9.2, -7.5, .3);
+// lestev ob desni steni
+{
+  const gs = [], a = .04;
+  for (const z of [-.24, .24]) { const g = new THREE.BoxGeometry(a, 3.6, a * 1.6); g.translate(0, 1.8, z); gs.push(g); }
+  for (let y = .3; y < 3.5; y += .3) { const g = new THREE.CylinderGeometry(.015, .015, .48, 6); g.rotateX(Math.PI / 2); g.translate(0, y, 0); gs.push(g); }
+  const l = new THREE.Mesh(THREE.mergeGeometries(gs), M(0xc9ced3, { metalness: .8, roughness: .35 }));
+  l.position.set(W / 2 + .95, Y0, 3.0); l.rotation.z = .26; l.castShadow = true; scene.add(l);
+}
+// zaboj z orodjem
+const zaboj = new THREE.Group();
+{ const z = new THREE.Mesh(new THREE.BoxGeometry(.55, .28, .28), M(0xc0352a, { roughness: .4, metalness: .3 })); z.position.y = .14; zaboj.add(z);
+  const r = new THREE.Mesh(new THREE.TorusGeometry(.08, .012, 6, 12, Math.PI), mat.okvir); r.position.y = .3; zaboj.add(r); }
+zaboj.position.set(3.9, Y0, 5.9); zaboj.rotation.y = .4; zaboj.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(zaboj);
+// gradbiščna tabla ob vhodu
+const risiTablo = (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#F5B820'; g.fillRect(0, 0, w, 96);
+  for (let x = -40; x < w; x += 40) { g.fillStyle = '#0d0e10'; g.beginPath(); g.moveTo(x, h - 26); g.lineTo(x + 20, h - 26); g.lineTo(x + 46, h); g.lineTo(x + 26, h); g.fill(); }
+  g.fillStyle = '#F5B820'; g.globalCompositeOperation = 'destination-over'; g.fillRect(0, h - 26, w, 26); g.globalCompositeOperation = 'source-over';
+  g.fillStyle = '#0d0e10'; g.font = '700 54px "Space Grotesk", sans-serif'; g.fillText('GRADBIŠČE', 34, 68);
+  g.font = '700 64px "Space Grotesk", sans-serif'; g.fillText('PŠAJD', 34, 190);
+  g.font = '500 30px "Space Grotesk", sans-serif'; g.fillStyle = '#444'; g.fillText('GRADBENA DELA', 36, 232);
+  g.font = '500 26px Inter, sans-serif'; g.fillText('Montažne hiše · Fasade · Adaptacije', 36, 292);
+  g.fillStyle = '#0d0e10'; g.font = '700 50px "Space Grotesk", sans-serif'; g.fillText('041 371 077', 34, 372);
+};
+const cTabla = platnoTex(640, 440, risiTablo);
+const tabla = new THREE.Group();
+{ const t = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.1, .04), [mat.okvir, mat.okvir, mat.okvir, mat.okvir, M(0xffffff, { map: tex(cTabla), roughness: .6 }), mat.okvir]);
+  t.position.y = 1.55; tabla.add(t);
+  for (const x of [-.7, .7]) { const s = new THREE.Mesh(new THREE.BoxGeometry(.07, 2.1, .07), mat.okvir); s.position.set(x, 1.05, -.05); tabla.add(s); } }
+tabla.position.set(4.1, 0, ZP + .35); tabla.rotation.y = -.25; tabla.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(tabla);
+Promise.all([document.fonts.load('700 50px "Space Grotesk"'), document.fonts.load('500 26px Inter')]).then(() => { risiTablo(cTabla.getContext('2d'), 640, 440); tabla.children[0].material[4].map.needsUpdate = true; }).catch(() => {});
+// prah, ki lebdi v svetlobi
+const cPika = platnoTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,240,215,1)'); gr.addColorStop(1, 'rgba(255,240,215,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+const NPR = mobi ? 260 : 600, prPos = new Float32Array(NPR * 3), prOsn = new Float32Array(NPR * 3);
+for (let i = 0; i < NPR; i++) {
+  const notr = i < NPR * .45;                              // del delcev v hiši
+  prOsn[i * 3] = notr ? (rnd() - .5) * 9 : (rnd() - .5) * 26;
+  prOsn[i * 3 + 1] = notr ? Y0 + rnd() * 2.6 : rnd() * 6;
+  prOsn[i * 3 + 2] = notr ? (rnd() - .5) * 7 : (rnd() - .5) * 24;
+}
+prPos.set(prOsn);
+const prGeo = new THREE.BufferGeometry(); prGeo.setAttribute('position', new THREE.BufferAttribute(prPos, 3));
+const prah = new THREE.Points(prGeo, new THREE.PointsMaterial({ map: tex(cPika, 1, 1), size: .045, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffe2b5 }));
+scene.add(prah);
+function prahPremik(t) {
+  for (let i = 0; i < NPR; i++) {
+    const s = i * .37;
+    prPos[i * 3] = prOsn[i * 3] + Math.sin(t * .13 + s) * .6;
+    prPos[i * 3 + 1] = prOsn[i * 3 + 1] + Math.sin(t * .21 + s * 1.7) * .35;
+    prPos[i * 3 + 2] = prOsn[i * 3 + 2] + Math.cos(t * .11 + s) * .6;
+  }
+  prGeo.attributes.position.needsUpdate = true;
+}
+
 // ---------- delavca ----------
 const kozaM = M(0xc99674, { roughness: .7 }), hlaceM = M(0x2b3445, { roughness: .95 }), majicaM = M(0x3a3d42, { roughness: .95 }),
   cevljiM = M(0x3a2a1c, { roughness: .8 }), trakM = M(0xd9dcd5, { roughness: .3, metalness: .6, emissive: 0x333333 });
@@ -594,7 +697,13 @@ function izvedi(d, scen, p, t) {
     }
   }
   d.root.visible = !(p > .705 && p < .815);
-  poza(d, r.x, r.y, r.z, r.ry, r.o);
+  // živost: dihanje, rahlo pozibavanje in ozira
+  const f = d === A ? 0 : 2.1, o = { ...r.o };
+  o.bend = (o.bend || 0) + Math.sin(t * 1.6 + f) * .018;
+  o.gy = (o.gy || 0) + Math.sin(t * .45 + f) * .22 + Math.sin(t * 1.3 + f) * .04;
+  o.rLz = (o.rLz ?? .08) + Math.sin(t * 1.6 + f) * .015;
+  o.rRz = (o.rRz ?? .08) + Math.sin(t * 1.6 + f) * .015;
+  poza(d, r.x, r.y, r.z, r.ry, o);
 }
 
 // ---------- kamera ----------
@@ -778,6 +887,7 @@ function zanka() {
   kamera(trenutni, t);
   if (Math.abs(trenutni - zadnjiP) > .00001) { scena(trenutni); ui(trenutni); zadnjiP = trenutni; }
   izvedi(A, scenA, trenutni, t); izvedi(B, scenB, trenutni, t);
+  prahPremik(t);
   rocajValjcka();
   renderer.render(scene, camera);
 }
