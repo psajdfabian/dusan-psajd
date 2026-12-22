@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dušan Pšajd s.p. – montažne hiše in gradbena dela, Ptuj</title>
-<meta name="description" content="Montažne hiše, novogradnje, adaptacije, fasade, keramika, ometi, estrihi in zidarska dela. Družinska ekipa Dušan in Jaka Pšajd, Ptuj z okolico. Pokličite ali pošljite SMS: 041 371 077.">
+<meta name="description" content="Montažne hiše, novogradnje, adaptacije, fasade in keramika. Družinska ekipa Dušan in Jaka Pšajd, Ptuj z okolico. Pokličite ali pošljite SMS: 041 371 077.">
+<link rel="canonical" href="https://lepotnistudionova.si/">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sl_SI">
+<meta property="og:url" content="https://lepotnistudionova.si/">
+<meta property="og:title" content="Dušan Pšajd s.p. – montažne hiše in gradbena dela, Ptuj">
+<meta property="og:description" content="Montažne hiše, novogradnje, adaptacije, fasade in keramika. Družinska ekipa iz Ptuja. Pokličite ali pošljite SMS: 041 371 077.">
 <meta name="theme-color" content="#141619">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="preload" as="image" href="img/hero.jpg">
@@ -140,7 +147,7 @@ header.trd{background:rgba(20,22,25,.78);backdrop-filter:blur(14px) saturate(1.4
 .sms>p{color:var(--mut);font-size:15px;margin-bottom:22px}
 .sms label{display:block;font:500 12.5px/1 var(--h);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:18px 0 10px}
 .cipi{display:flex;flex-wrap:wrap;gap:8px}
-.cipi button{background:var(--bg3);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:9px 14px;font:500 14px/1 var(--b);cursor:pointer;transition:all .15s}
+.cipi button{background:var(--bg3);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:9px 14px;font:500 14px/1 var(--b);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
 .cipi button[aria-pressed="true"]{background:var(--rum);border-color:var(--rum);color:var(--tem)}
 .sms input,.sms textarea{width:100%;background:var(--bg3);border:1px solid var(--line);border-radius:10px;color:var(--txt);font:400 16px/1.4 var(--b);padding:13px 14px}
 .sms input:focus,.sms textarea:focus{outline:2px solid var(--rum);outline-offset:1px}
@@ -277,10 +284,16 @@ footer a:hover{color:var(--rum)}
 }
 /* brez animacij – samo takojšnje spremembe barv */
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* dostopnost in dotik (Web Interface Guidelines) */
+:focus-visible{outline:2px solid var(--rum);outline-offset:3px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+a,button,input,select,textarea,label,summary{touch-action:manipulation}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"GeneralContractor",
- "name":"Dušan Pšajd s.p.","legalName":"Oblaganje tal in sten, Dušan Pšajd s.p.",
+ "name":"Dušan Pšajd s.p.","url":"https://lepotnistudionova.si/","legalName":"Oblaganje tal in sten, Dušan Pšajd s.p.",
  "telephone":"+38641371077",
  "address":{"@type":"PostalAddress","streetAddress":"Maistrova ulica 26A","postalCode":"2250","addressLocality":"Ptuj","addressCountry":"SI"},
  "areaServed":"Ptuj z okolico",
@@ -539,11 +552,11 @@ footer a:hover{color:var(--rum)}
         <button type="button">Montažna hiša</button><button type="button">Novogradnja</button><button type="button">Adaptacija</button><button type="button">Fasada</button><button type="button">Keramika</button><button type="button">Ometi</button><button type="button">Estrih</button><button type="button">Zidarska dela</button><button type="button">Beton</button><button type="button">Drugo</button>
       </div>
       <label for="kraj">Kraj</label>
-      <input id="kraj" placeholder="npr. Ptuj, Hajdina …" autocomplete="address-level2">
+      <input id="kraj" name="kraj" placeholder="npr. Ptuj, Hajdina …" autocomplete="address-level2">
       <label for="opis">Kratek opis (neobvezno)</label>
-      <textarea id="opis" placeholder="npr. kopalnica cca 6 m², nove ploščice"></textarea>
+      <textarea id="opis" name="opis" autocomplete="off" placeholder="npr. kopalnica cca 6 m², nove ploščice"></textarea>
       <label for="ime">Vaše ime</label>
-      <input id="ime" placeholder="Ime in priimek" autocomplete="name">
+      <input id="ime" name="ime" placeholder="Ime in priimek" autocomplete="name">
       <div class="predogled" id="pred" aria-live="polite"></div>
       <a class="btn btn-r sms-link" id="poslji" href="sms:+38641371077"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Odpri SMS</a>
     </form>
