@@ -7,7 +7,7 @@
 <meta name="description" content="Montažne hiše, novogradnje, adaptacije, fasade, keramika, ometi, estrihi in zidarska dela. Družinska ekipa Dušan in Jaka Pšajd, Ptuj z okolico. Pokličite ali pošljite SMS: 041 371 077.">
 <meta name="theme-color" content="#141619">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="modulepreload" href="vendor/three.min.js">
+<link rel="preload" as="image" href="img/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F5B820'/%3E%3Cpath d='M6 25h20M8.5 25V15.5L16 9l7.5 6.5V25' stroke='%230d0e10' stroke-width='2.6' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -36,7 +36,6 @@ section{padding:120px 0;position:relative}
 .trak{height:8px;background:repeating-linear-gradient(-45deg,var(--rum) 0 14px,var(--tem) 14px 28px)}
 
 .btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--h);padding:17px 24px;border-radius:12px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s var(--e),background .2s,border-color .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px)}
 .btn svg{width:19px;height:19px;flex:none}
 .btn-r{background:var(--rum);color:var(--tem);box-shadow:0 10px 30px -10px rgba(245,184,32,.6)}
 .btn-r:hover{background:var(--rum2);box-shadow:0 16px 40px -10px rgba(245,184,32,.7)}
@@ -57,69 +56,19 @@ header.trd{background:rgba(20,22,25,.78);backdrop-filter:blur(14px) saturate(1.4
 .menu .btn{padding:12px 18px;font-size:15px;color:var(--tem)}
 .burger{display:none;background:none;border:0;color:var(--txt);cursor:pointer;width:44px;height:44px}
 
-/* ===== 3D tura ===== */
-.tura{height:1100vh;position:relative}
-.oder{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
-#platno{position:absolute;inset:0;width:100%;height:100%;display:block}
-.oder::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(10,11,13,.55) 100%),
-             linear-gradient(90deg,rgba(14,15,17,.72) 0,rgba(14,15,17,.25) 38%,transparent 60%)}
-.plast{position:absolute;inset:0;z-index:2;pointer-events:none}
-.plast a,.plast button{pointer-events:auto}
-
-.uvod{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);transition:opacity .6s var(--e),transform .8s var(--e)}
-.uvod h1{font-size:clamp(46px,6.4vw,96px);max-width:11ch}
-.uvod h1 em{font-style:normal;color:var(--rum)}
-.uvod p{font-size:clamp(17px,1.5vw,20px);color:#c4c8cd;margin:24px 0 34px;max-width:470px}
+/* ===== naslovna fotografija ===== */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 90px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#2a2d31 0,#17191c 55%,#101113 100%)}
+.hero-foto{position:absolute;inset:0;background:url(img/hero.jpg) center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,13,15,.86) 0,rgba(12,13,15,.55) 45%,rgba(12,13,15,.15) 100%),linear-gradient(0deg,rgba(12,13,15,.7) 0,transparent 40%)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero h1{font-size:clamp(46px,6.4vw,92px);max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--rum)}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:#c4c8cd;margin:24px 0 34px;max-width:500px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.uvod:not(.akt){opacity:0;transform:translateY(-56%)}
-.uvod:not(.akt) a{pointer-events:none}
-.scroll{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:500 12px/1 var(--h);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);transition:opacity .4s}
-.scroll i{width:24px;height:38px;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;position:relative}
-.scroll i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:8px;border-radius:2px;background:var(--rum);transform:translateX(-50%);animation:kolesce 1.8s infinite}
-@keyframes kolesce{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,14px)}}
-.scroll:not(.akt){opacity:0}
-
-.pogl{position:absolute;left:max(28px,calc((100vw - var(--max))/2 + 28px));bottom:clamp(28px,7vh,80px);width:min(440px,calc(100vw - 56px));
-  background:rgba(18,20,23,.66);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
-  border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px 30px 26px;
-  opacity:0;transform:translateY(26px) scale(.98);transition:opacity .55s var(--e),transform .7s var(--e);box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
-.pogl.akt{opacity:1;transform:none}
-.pogl:not(.akt) a{pointer-events:none}
-.pogl .st{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.pogl .st span{font:600 12px/1 var(--h);letter-spacing:.18em;text-transform:uppercase;color:var(--rum)}
-.pogl .st b{font:700 13px/1 var(--h);color:#5b626a}
-.pogl h2{font-size:clamp(28px,2.8vw,38px);margin-bottom:12px}
-.pogl p{color:#c0c4c9;font-size:16px}
-.pogl ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.pogl li{font:500 13px/1 var(--h);padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#d7dade}
-.fas-koraki{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
-.fas-koraki span{font:600 12.5px/1.25 var(--h);padding:12px 10px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:#6c737b;position:relative;overflow:hidden;transition:color .3s,border-color .3s}
-.fas-koraki span::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--rum);transition:width .5s var(--e)}
-.fas-koraki span.akt{color:var(--txt);border-color:rgba(245,184,32,.35)}
-.fas-koraki span.akt::before{width:100%}
-.pogl .btn{margin-top:22px}
-.pogl.zadnja{left:50%;bottom:clamp(28px,7vh,80px);transform:translate(-50%,26px) scale(.98);text-align:center;width:min(560px,calc(100vw - 40px))}
-.pogl.zadnja.akt{transform:translate(-50%,0)}
-.pogl.zadnja .cta{justify-content:center}
-
-.tirnica{position:absolute;right:max(28px,calc((100vw - var(--max))/2 + 28px));top:50%;transform:translateY(-50%);display:flex;gap:18px;align-items:stretch;transition:opacity .4s}
-.tirnica ol{list-style:none;display:flex;flex-direction:column;justify-content:space-between;gap:20px;text-align:right}
-.tirnica li{font:500 12.5px/1 var(--h);letter-spacing:.06em;color:#5b626a;transition:color .3s}
-.tirnica li.akt{color:#d7dade}
-.tirnica .pot{width:2px;background:rgba(255,255,255,.1);border-radius:2px;position:relative;overflow:hidden}
-.tirnica .pot i{position:absolute;inset:0;background:var(--rum);transform-origin:top;transform:scaleY(0)}
-.oder.konec .tirnica,.oder.zacetek .tirnica{opacity:0}
-
-/* brez WebGL: poglavja kot navaden seznam */
-html:not(.ima-3d) .tura{height:auto}
-html:not(.ima-3d) .oder{position:relative;height:auto;padding:120px 0 60px}
-html:not(.ima-3d) .oder::before,html:not(.ima-3d) #platno,html:not(.ima-3d) .tirnica,html:not(.ima-3d) .scroll{display:none}
-html:not(.ima-3d) .plast{position:relative;display:grid;gap:20px;padding:0 28px;max-width:var(--max);margin:0 auto}
-html:not(.ima-3d) .uvod,html:not(.ima-3d) .pogl{position:relative;inset:auto;transform:none;opacity:1;left:auto;top:auto;bottom:auto;width:auto}
-html:not(.ima-3d) .uvod .wrap{padding:0}
-html:not(.ima-3d) .uvod{margin-bottom:40px}
-html:not(.ima-3d) .plast a{pointer-events:auto}
+.dejstva{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);list-style:none;max-width:760px}
+.dejstva li{font:500 15px/1.3 var(--h);color:#d7dade;display:flex;align-items:center;gap:10px}
+.dejstva li::before{content:"";width:8px;height:8px;background:var(--rum);transform:rotate(45deg);flex:none}
 
 /* ===== storitve ===== */
 .storitve{background:var(--bg2)}
@@ -127,9 +76,7 @@ html:not(.ima-3d) .plast a{pointer-events:auto}
 .glava-s p{max-width:440px}
 .mreza{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .st-k{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px 28px;position:relative;overflow:hidden;transition:border-color .3s,transform .4s var(--e)}
-.st-k:hover{border-color:rgba(245,184,32,.5);transform:translateY(-4px)}
-.st-k::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(245,184,32,.09),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
-.st-k:hover::before{opacity:1}
+.st-k:hover{border-color:rgba(245,184,32,.5)}
 .st-k svg{width:42px;height:42px;margin-bottom:22px;color:var(--rum)}
 .st-k h3{font-size:21px;margin-bottom:10px}
 .st-k p{font-size:15px;color:var(--mut)}
@@ -148,7 +95,7 @@ html:not(.ima-3d) .plast a{pointer-events:auto}
 .ekipa p.lead{color:var(--mut);margin-top:22px;max-width:460px}
 .clani{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .clan{background:var(--bg2);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .4s var(--e),border-color .3s}
-.clan:hover{transform:translateY(-4px);border-color:rgba(245,184,32,.45)}
+.clan:hover{border-color:rgba(245,184,32,.45)}
 .clan .slika{aspect-ratio:4/5;position:relative;background:linear-gradient(180deg,#2a2e33,#1b1e22);display:grid;place-items:center;overflow:hidden}
 .clan .slika::after{content:"";position:absolute;inset:auto 0 0;height:8px;background:repeating-linear-gradient(-45deg,var(--rum) 0 10px,var(--tem) 10px 20px);opacity:.9}
 .clan .slika svg{width:78%;height:auto;position:absolute;bottom:8px}
@@ -176,7 +123,6 @@ html:not(.ima-3d) .plast a{pointer-events:auto}
 .zemljevid{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px}
 .zemljevid svg{width:100%;height:auto;border-radius:10px}
 .si-dvig{transform-origin:center;transition:transform .6s var(--e)}
-.zemljevid:hover .si-dvig{transform:translateY(-4px)}
 .kraji{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .kraji span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:500 14px/1 var(--h);color:var(--mut)}
 
@@ -213,36 +159,14 @@ footer a:hover{color:var(--rum)}
 .spodaj{border-top:1px solid var(--line);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mut);font-size:13px}
 
 .mob-klic{display:none}
-.raz{opacity:0;transform:translateY(28px);transition:opacity .8s var(--e),transform .9s var(--e)}
-.raz.vid{opacity:1;transform:none}
 
-/* ===== napredek, trak, mikro ===== */
-.napredek{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--rum);transform-origin:left;transform:scaleX(0);z-index:70;box-shadow:0 0 12px rgba(245,184,32,.6)}
-.tekoce{background:var(--tem);border-block:1px solid #22262b;overflow:hidden;padding:26px 0;white-space:nowrap;position:relative}
-.tekoce::before,.tekoce::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:1;pointer-events:none}
-.tekoce::before{left:0;background:linear-gradient(90deg,var(--tem),transparent)}.tekoce::after{right:0;background:linear-gradient(-90deg,var(--tem),transparent)}
-.tekoce-in{display:inline-flex;gap:46px;animation:teci 46s linear infinite;will-change:transform}
-.tekoce span{font:700 clamp(30px,4vw,54px)/1 var(--h);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.2px #4a5058;display:inline-flex;align-items:center;gap:46px;transition:color .3s,-webkit-text-stroke-color .3s}
-.tekoce span:hover{color:var(--rum);-webkit-text-stroke-color:var(--rum)}
-.tekoce span::after{content:"";width:12px;height:12px;background:var(--rum);transform:rotate(45deg)}
-@keyframes teci{to{transform:translateX(-50%)}}
-.beseda{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
-.beseda>i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform .9s var(--e);transition-delay:calc(var(--i) * 55ms)}
-.vid .beseda>i,.beseda.vid>i{transform:none}
-.st-k svg.risi path,.st-k svg.risi rect{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--e) .2s}
-.mreza.vid .st-k svg.risi path,.mreza.vid .st-k svg.risi rect{stroke-dashoffset:0}
-.btn{position:relative;overflow:hidden}
-.btn .val{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:val .6s ease-out forwards;pointer-events:none}
-@keyframes val{to{transform:scale(4);opacity:0}}
+/* ===== mikro ===== */
 .st-k{cursor:pointer}
 .st-k .vec{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font:600 13px/1 var(--h);color:var(--rum);background:none;border:0;padding:0;cursor:pointer;letter-spacing:.04em}
 .st-k .vec::after{content:"→";transition:transform .25s var(--e)}
-.st-k:hover .vec::after{transform:translateX(4px)}
 .stevci{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:36px;margin-top:34px}
 .stevci div b{display:block;font:700 clamp(40px,4.4vw,58px)/1 var(--h);color:var(--rum);letter-spacing:-.03em}
 .stevci div span{display:block;font:500 13.5px/1.35 var(--h);color:var(--mut);margin-top:8px;max-width:130px}
-.koraki.vid::after{transform:scaleX(1)}
-.koraki::after{content:"";position:absolute;top:27px;left:28px;right:28px;height:2px;background:var(--rum);transform-origin:left;transform:scaleX(0);transition:transform 1.8s var(--e) .3s}
 
 /* ===== storitve – panel ===== */
 .panel{position:fixed;inset:0;z-index:90;display:flex;justify-content:flex-end;visibility:hidden;pointer-events:none}
@@ -252,7 +176,7 @@ footer a:hover{color:var(--rum)}
 .panel .list{position:relative;width:min(560px,100vw);height:100%;overflow:auto;background:var(--bg2);border-left:1px solid var(--line);padding:34px 36px 40px;transform:translateX(100%);transition:transform .55s var(--e);overscroll-behavior:contain}
 .panel.odprt .list{transform:none}
 .panel .zapri{position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--txt);cursor:pointer;font-size:22px;line-height:1;transition:border-color .2s,transform .3s var(--e)}
-.panel .zapri:hover{border-color:var(--rum);transform:rotate(90deg)}
+.panel .zapri:hover{border-color:var(--rum)}
 .panel .ikona{width:64px;height:64px;border-radius:16px;background:var(--bg3);border:1px solid var(--line);display:grid;place-items:center;color:var(--rum);margin-bottom:24px}
 .panel .ikona svg{width:34px;height:34px}
 .panel h3{font-size:clamp(30px,3.4vw,40px);margin-bottom:14px}
@@ -275,7 +199,6 @@ footer a:hover{color:var(--rum)}
 .pr{background:var(--bg);padding:34px 30px;position:relative;transition:background .3s}
 .pr:hover{background:#181a1e}
 .pr .ik{width:52px;height:52px;border-radius:14px;background:rgba(245,184,32,.1);color:var(--rum);display:grid;place-items:center;margin-bottom:22px;transition:transform .5s var(--e)}
-.pr:hover .ik{transform:rotate(-8deg) scale(1.08)}
 .pr .ik svg{width:26px;height:26px}
 .pr h3{font-size:20px;margin-bottom:8px}
 .pr p{font-size:15px;color:var(--mut)}
@@ -284,10 +207,8 @@ footer a:hover{color:var(--rum)}
 .do-kljuca h3{font-size:clamp(26px,2.8vw,36px);margin-bottom:34px;position:relative}
 .faze{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
 .faze::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:rgba(255,255,255,.1)}
-.faze::after{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:var(--rum);transform-origin:left;transform:scaleX(0);transition:transform 2s var(--e) .2s}
-.do-kljuca.vid .faze::after{transform:scaleX(1)}
-.faza{position:relative;opacity:.35;transition:opacity .5s;transition-delay:calc(.25s + var(--i) * .35s)}
-.do-kljuca.vid .faza{opacity:1}
+.faze::before{background:var(--rum)}
+.faza{position:relative}
 .faza i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--bg2);border:2px solid var(--rum);color:var(--rum);margin-bottom:18px;position:relative;z-index:1;font:normal 700 14px/1 var(--h)}
 .faza b{display:block;font:700 17px/1.2 var(--h);margin-bottom:6px}
 .faza span{font-size:14px;color:var(--mut)}
@@ -312,18 +233,14 @@ footer a:hover{color:var(--rum)}
 .vpr .odg>div{overflow:hidden}
 .vpr .odg p{color:var(--mut);padding:0 60px 24px 4px;font-size:16px}
 
-@media (max-width:1080px){.tirnica{display:none}}
 @media (max-width:980px){
   .prednosti{grid-template-columns:1fr 1fr}
   .faze{grid-template-columns:1fr;gap:22px}
-  .faze::before,.faze::after{left:22px;right:auto;top:0;bottom:0;width:2px;height:auto}
-  .faze::after{transform-origin:top;transform:scaleY(0)}
-  .do-kljuca.vid .faze::after{transform:scaleY(1)}
+  .faze::before{left:22px;right:auto;top:0;bottom:0;width:2px;height:auto}
   .faza{display:grid;grid-template-columns:46px 1fr;column-gap:18px}
   .faza i{grid-row:span 2;margin:0}
   .faq .wrap{grid-template-columns:1fr;gap:40px}
   .do-kljuca{padding:32px 24px}
-  .koraki::after{display:none}
 }
 @media (max-width:560px){
   .prednosti{grid-template-columns:1fr}
@@ -347,13 +264,9 @@ footer a:hover{color:var(--rum)}
   .mob-klic{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px}
   .mob-klic a{flex:1;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
   footer{padding-bottom:100px}
-  .oder::before{background:linear-gradient(0deg,rgba(14,15,17,.88) 0,rgba(14,15,17,.2) 48%,transparent 62%),linear-gradient(180deg,rgba(14,15,17,.6) 0,transparent 22%)}
-  .uvod{top:auto;bottom:96px;transform:none}
-  .uvod:not(.akt){transform:translateY(-20px)}
-  .pogl{left:14px;right:14px;width:auto;bottom:86px;padding:22px 22px 20px}
-  .pogl.zadnja{left:14px;right:14px;width:auto;top:auto;bottom:86px;transform:translateY(20px)}
-  .pogl.zadnja.akt{transform:none}
-  .scroll{display:none}
+  .hero{padding:120px 0 110px}
+  .hero::after{background:linear-gradient(0deg,rgba(12,13,15,.92) 0,rgba(12,13,15,.6) 55%,rgba(12,13,15,.35) 100%)}
+  .dejstva{margin-top:40px;flex-direction:column}
   .st-k.glavna ul{grid-template-columns:1fr}
 }
 @media (max-width:560px){
@@ -361,14 +274,9 @@ footer a:hover{color:var(--rum)}
   .st-k.glavna{grid-column:auto;grid-row:auto}
   body{font-size:16px}
   .zakaj-m{grid-template-columns:1fr}
-  .pogl p{font-size:15px}
-  .pogl ul{display:none}
-  .pogl h2{font-size:26px}
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition-duration:.01s!important}
-  .raz{opacity:1;transform:none}
-}
+/* brez animacij – samo takojšnje spremembe barv */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"GeneralContractor",
@@ -387,7 +295,6 @@ footer a:hover{color:var(--rum)}
 </head>
 <body>
 <a class="skip" href="#storitve">Preskoči na vsebino</a>
-<div class="napredek" id="napredek" aria-hidden="true"></div>
 
 <header id="glava">
   <div class="wrap nav">
@@ -408,102 +315,34 @@ footer a:hover{color:var(--rum)}
 </header>
 
 <main>
-<!-- ===== 3D SPREHOD SKOZI HIŠO ===== -->
-<div class="tura" id="tura">
-  <div class="oder zacetek" id="oder">
-    <canvas id="platno" aria-label="3D sprehod skozi hišo v gradnji"></canvas>
-    <div class="plast">
-
-      <div class="uvod akt" data-od="-1" data-do=".03">
-        <div class="wrap">
-          <div class="oz">Montažne hiše · gradbena dela · Ptuj</div>
-          <h1>Gradimo trdno. Od plošče <em>do fasade.</em></h1>
-          <p>Montažne hiše, adaptacije in vsa gradbena dela – vse iz ene roke. Podrsajte in stopite v hišo.</p>
-          <div class="cta">
-            <a class="btn btn-r" href="tel:+38641371077"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>041 371 077</a>
-            <a class="btn btn-o" href="#sms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Pošljite SMS</a>
-          </div>
-        </div>
-      </div>
-      <div class="scroll akt" data-od="-1" data-do=".02"><i></i>Podrsajte</div>
-
-      <div class="pogl" data-od=".035" data-do=".15">
-        <div class="st"><span>Montažne hiše</span><b>01 / 07</b></div>
-        <h2>Največ gradimo montažne hiše.</h2>
-        <p>Na pripravljeno temeljno ploščo postavimo stenske elemente, strop in streho – nato hišo dokončamo do ključa.</p>
-        <ul><li>Temeljna plošča</li><li>Stenski elementi</li><li>Streha</li><li>Do ključa</li></ul>
-      </div>
-
-      <div class="pogl" data-od=".165" data-do=".265">
-        <div class="st"><span>Vhod</span><b>02 / 07</b></div>
-        <h2>Stopimo noter.</h2>
-        <p>Zunaj stoji, notri se šele začne. Poglejte, kaj vse naredimo, preden se vselite – pri novogradnji ali prenovi.</p>
-      </div>
-
-      <div class="pogl" data-od=".28" data-do=".395">
-        <div class="st"><span>Ometi in pleskanje</span><b>03 / 07</b></div>
-        <h2>Stene, kot morajo biti.</h2>
-        <p>Notranji ometi, izravnave, glajenje in pleskanje – ravne stene in čisti robovi.</p>
-        <ul><li>Ometi</li><li>Izravnave</li><li>Glajenje</li><li>Pleskanje</li></ul>
-      </div>
-
-      <div class="pogl" data-od=".405" data-do=".55">
-        <div class="st"><span>Estrihi in keramika</span><b>04 / 07</b></div>
-        <h2>Tla, ki zdržijo.</h2>
-        <p>Najprej raven estrih, nato ploščice – v kopalnici, kuhinji, dnevni sobi ali na terasi.</p>
-        <ul><li>Estrihi</li><li>Talna keramika</li><li>Stenska keramika</li><li>Terase</li></ul>
-      </div>
-
-      <div class="pogl" data-od=".565" data-do=".69">
-        <div class="st"><span>Zidarska dela</span><b>05 / 07</b></div>
-        <h2>Opeka za opeko.</h2>
-        <p>Nosilne in predelne stene, preboji, preklade in predelave prostorov pri adaptacijah.</p>
-        <ul><li>Predelne stene</li><li>Preboji</li><li>Adaptacije</li></ul>
-      </div>
-
-      <div class="pogl" data-od=".70" data-do=".81">
-        <div class="st"><span>Zadnja vrata</span><b>06 / 07</b></div>
-        <h2>Še zunanjost.</h2>
-        <p>Skozi zadnja vrata na drugo stran – tam se postavlja gradbeni oder za fasado.</p>
-      </div>
-
-      <div class="pogl" data-od=".825" data-do=".96">
-        <div class="st"><span>Fasade</span><b>07 / 07</b></div>
-        <h2>Fasada v treh korakih.</h2>
-        <p>Toplotna izolacija prihrani pri ogrevanju, zaključni omet pa hišo zaščiti in ji da novo podobo.</p>
-        <div class="fas-koraki"><span>1 · Izolacijske plošče</span><span>2 · Armirni sloj z mrežico</span><span>3 · Zaključni omet</span></div>
-      </div>
-
-      <div class="pogl zadnja" data-od=".968" data-do="2">
-        <div class="st" style="justify-content:center"><span>Končano</span></div>
-        <h2>Ta hiša je končana. Naslednja je vaša.</h2>
-        <p>Pokličite ali pošljite SMS – dogovorimo se za ogled.</p>
-        <div class="cta">
-          <a class="btn btn-r" href="tel:+38641371077"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>041 371 077</a>
-          <a class="btn btn-o" href="#storitve">Vse storitve</a>
-        </div>
-      </div>
-
-      <div class="tirnica" aria-hidden="true">
-        <ol>
-          <li data-p=".035">Montaža</li><li data-p=".165">Vhod</li><li data-p=".28">Stene</li><li data-p=".405">Tla</li><li data-p=".565">Zidava</li><li data-p=".70">Ven</li><li data-p=".825">Fasada</li>
-        </ol>
-        <div class="pot"><i></i></div>
-      </div>
+<!-- ===== NASLOVNA FOTOGRAFIJA ===== -->
+<section class="hero" id="vrh">
+  <div class="hero-foto" role="img" aria-label="Montažna hiša v gradnji"></div>
+  <div class="wrap">
+    <div class="oz">Montažne hiše · gradbena dela · Ptuj</div>
+    <h1>Gradimo trdno. Od plošče <em>do fasade.</em></h1>
+    <p>Montažne hiše, adaptacije in vsa gradbena dela – vse iz ene roke. Družinska ekipa Dušan in Jaka Pšajd.</p>
+    <div class="cta">
+      <a class="btn btn-r" href="tel:+38641371077"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>041 371 077</a>
+      <a class="btn btn-o" href="#sms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Pošljite SMS</a>
     </div>
+    <ul class="dejstva">
+      <li>Največ gradimo montažne hiše</li>
+      <li>Oče in sin – ena ekipa</li>
+      <li>Ptuj z okolico</li>
+    </ul>
   </div>
-</div>
+</section>
 <div class="trak" aria-hidden="true"></div>
-<div class="tekoce" aria-hidden="true"><div class="tekoce-in"><span>Montažne hiše</span><span>Novogradnje</span><span>Adaptacije</span><span>Fasade</span><span>Keramika</span><span>Ometi</span><span>Estrihi</span><span>Zidarska dela</span><span>Betonska dela</span><span>Montažne hiše</span><span>Novogradnje</span><span>Adaptacije</span><span>Fasade</span><span>Keramika</span><span>Ometi</span><span>Estrihi</span><span>Zidarska dela</span><span>Betonska dela</span></div></div>
 
 <!-- ===== STORITVE ===== -->
 <section class="storitve" id="storitve">
   <div class="wrap">
-    <div class="glava-s raz">
+    <div class="glava-s">
       <div><div class="oz">Storitve</div><h2>Vse, kar spada<br>v gradbeništvo.</h2></div>
       <p class="mut">Od manjšega popravila do montažne hiše na ključ. Če vašega dela ni na seznamu, pokličite – verjetno ga delamo tudi mi.</p>
     </div>
-    <div class="mreza raz">
+    <div class="mreza">
       <article class="st-k glavna">
         <div>
           <span class="oznaka">Največkrat gradimo</span>
@@ -544,11 +383,11 @@ footer a:hover{color:var(--rum)}
 <!-- ===== ZAKAJ MONTAŽNA ===== -->
 <section class="montazna" id="montazne">
   <div class="wrap">
-    <div class="glava-s raz">
+    <div class="glava-s">
       <div><div class="oz">Montažne hiše</div><h2>Zakaj se vedno več ljudi<br>odloči za <em>montažno hišo.</em></h2></div>
       <p class="mut">Montažne hiše gradimo največ – zato vemo, kje prihranite čas in skrbi. Na kratko, kaj vam prinese montažna gradnja.</p>
     </div>
-    <div class="prednosti raz">
+    <div class="prednosti">
       <div class="pr"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><h3>Hitra gradnja</h3><p>Elementi so pripravljeni vnaprej, zato montaža na parceli steče hitro.</p></div>
       <div class="pr"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div><h3>Suha gradnja</h3><p>Manj mokrih postopkov pomeni manj čakanja na sušenje.</p></div>
       <div class="pr"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M12 10l-2 4h4l-2 4"/></svg></div><h3>Energijsko varčna</h3><p>Dobro izolirane stene pomenijo nižje stroške ogrevanja in hlajenja.</p></div>
@@ -556,7 +395,7 @@ footer a:hover{color:var(--rum)}
       <div class="pr"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4 12.5 3.5 3.5 0 0 0 6.5 19z"/></svg></div><h3>Manj odvisna od vremena</h3><p>Ker so elementi pripravljeni pod streho, vreme manj vpliva na potek gradnje.</p></div>
       <div class="pr"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>En izvajalec</h3><p>Od temeljne plošče do fasade se dogovarjate z istima človekoma.</p></div>
     </div>
-    <div class="do-kljuca raz">
+    <div class="do-kljuca">
       <h3>Od plošče do ključa</h3>
       <div class="faze">
         <div class="faza" style="--i:0"><i>01</i><b>Temeljna plošča</b><span>Priprava terena in betonska plošča.</span></div>
@@ -572,17 +411,17 @@ footer a:hover{color:var(--rum)}
 <!-- ===== EKIPA ===== -->
 <section class="ekipa" id="ekipa">
   <div class="wrap">
-    <div class="raz">
+    <div>
       <div class="oz">Ekipa</div>
       <h2>Oče in sin.<br>Dva para rok, ena beseda.</h2>
       <p class="lead">Za vsakim delom stojita Dušan in Jaka Pšajd. Dogovarjate se neposredno z njima – od prvega klica in ogleda do predaje ključev.</p>
       <div class="stevci">
-        <div><b data-do="2">0</b><span>mojstra – oče in sin</span></div>
-        <div><b data-do="9">0</b><span>vrst gradbenih del</span></div>
-        <div><b data-do="1">0</b><span>klic do dogovora za ogled</span></div>
+        <div><b>2</b><span>mojstra – oče in sin</span></div>
+        <div><b>9</b><span>vrst gradbenih del</span></div>
+        <div><b>1</b><span>klic do dogovora za ogled</span></div>
       </div>
     </div>
-    <div class="clani raz">
+    <div class="clani">
       <article class="clan">
         <div class="slika"><span class="mono">01</span>
           <svg viewBox="0 0 200 220" aria-hidden="true"><path d="M20 220c0-52 36-82 80-82s80 30 80 82z" fill="#3a3f45"/><path d="M78 140h44v18a22 22 0 0 1-44 0z" fill="#c9a07c"/><ellipse cx="100" cy="98" rx="38" ry="44" fill="#d8ae88"/><path d="M58 86c0-34 22-46 42-46s42 12 42 46c-10-8-22-12-42-12s-32 4-42 12z" fill="#F5B820"/><rect x="54" y="80" width="92" height="10" rx="5" fill="#d9a514"/><path d="M90 178h20v42H90z" fill="#F5B820" opacity=".9"/></svg>
@@ -599,7 +438,7 @@ footer a:hover{color:var(--rum)}
     </div>
   </div>
   <div class="wrap">
-    <div class="zakaj-m raz" style="grid-column:1/-1">
+    <div class="zakaj-m" style="grid-column:1/-1">
       <div class="zk"><b>01</b><h3>Družinska ekipa</h3><p>Oče in sin – dogovarjate se z ljudmi, ki stojijo za delom.</p></div>
       <div class="zk"><b>02</b><h3>Vse na enem mestu</h3><p>Ni vam treba usklajevati petih različnih mojstrov.</p></div>
       <div class="zk"><b>03</b><h3>Jasna ponudba</h3><p>Po ogledu veste, kaj je zajeto in kaj ne.</p></div>
@@ -611,8 +450,8 @@ footer a:hover{color:var(--rum)}
 <!-- ===== POTEK ===== -->
 <section class="potek" id="potek">
   <div class="wrap">
-    <div class="raz"><div class="oz">Potek dela</div><h2>Od klica do ključev.</h2></div>
-    <div class="koraki raz">
+    <div><div class="oz">Potek dela</div><h2>Od klica do ključev.</h2></div>
+    <div class="koraki">
       <div class="korak"><h3>Klic ali SMS</h3><p>Na kratko opišete, kaj potrebujete in kje.</p></div>
       <div class="korak"><h3>Ogled</h3><p>Pridemo pogledat, izmerimo in svetujemo.</p></div>
       <div class="korak"><h3>Ponudba</h3><p>Dobite ponudbo in okviren termin začetka.</p></div>
@@ -625,13 +464,13 @@ footer a:hover{color:var(--rum)}
 <!-- ===== PODROČJE ===== -->
 <section class="podrocje" id="podrocje">
   <div class="wrap">
-    <div class="raz">
+    <div>
       <div class="oz">Kje delamo</div>
       <h2>Doma na Ptuju.<br>Na delu povsod.</h2>
       <p class="mut" style="margin-top:22px;max-width:480px">Večino del opravimo na Ptuju in v okolici, za večje projekte gremo tudi dlje – po dogovoru kjerkoli po Sloveniji.</p>
       <div class="kraji"><span>Ptuj</span><span>Kidričevo</span><span>Hajdina</span><span>Markovci</span><span>Videm</span><span>Gorišnica</span><span>Ormož</span><span>Slovenska Bistrica</span><span>Maribor</span><span>+ po dogovoru</span></div>
     </div>
-    <div class="zemljevid raz">
+    <div class="zemljevid">
       <svg viewBox="0 0 520 330" role="img" aria-label="Zemljevid Slovenije z označenim Ptujem" style="overflow:hidden">
         <defs>
           <pattern id="pike" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.25" fill="#4a5058"/></pattern>
@@ -650,7 +489,7 @@ footer a:hover{color:var(--rum)}
         <text x="211.5" y="186.7" fill="#7a8088" font-family="Space Grotesk" font-size="13">Ljubljana</text>
         <circle cx="351" cy="88.8" r="3.5" fill="#7a8088"/>
         <text x="342" y="92.8" fill="#7a8088" font-family="Space Grotesk" font-size="13" text-anchor="end">Maribor</text>
-        <circle cx="380.3" cy="114.3" r="12" fill="#F5B820" opacity=".35"><animate attributeName="r" values="10;34;10" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="380.3" cy="114.3" r="12" fill="#F5B820" opacity=".35"></circle>
         <circle cx="380.3" cy="114.3" r="8" fill="#F5B820" stroke="#141619" stroke-width="2.5"/>
         <text x="382.3" y="144.3" fill="#eceae6" font-family="Space Grotesk" font-weight="700" font-size="18" text-anchor="middle">Ptuj</text>
       </svg>
@@ -661,12 +500,12 @@ footer a:hover{color:var(--rum)}
 <!-- ===== FAQ ===== -->
 <section class="faq" id="vprasanja">
   <div class="wrap">
-    <div class="raz">
+    <div>
       <div class="oz">Vprašanja</div>
       <h2>Pogosta vprašanja.</h2>
       <p class="lead">Ne najdete odgovora? <a href="tel:+38641371077">Pokličite 041 371 077</a> – razložimo vam po telefonu.</p>
     </div>
-    <div class="raz">
+    <div>
       <details class="vpr" open><summary>Ali pridete na ogled, preden pripravite ponudbo?<i></i></summary><div class="odg"><div><p>Da. Pri večini del najprej pridemo pogledat, izmerimo in se pogovorimo, šele nato pripravimo ponudbo.</p></div></div></details>
       <details class="vpr"><summary>Ali delate tudi manjša dela?<i></i></summary><div class="odg"><div><p>Da – od popravila ometa ali prenove kopalnice do celotne hiše. Pokličite in povejte, kaj potrebujete.</p></div></div></details>
       <details class="vpr"><summary>Ali gradite montažne hiše na ključ?<i></i></summary><div class="odg"><div><p>Da, montažne hiše gradimo največ. Postavimo jih na temeljno ploščo in dokončamo do ključa – od notranjih del do fasade.</p></div></div></details>
@@ -800,47 +639,12 @@ footer a:hover{color:var(--rum)}
   burger.addEventListener('click',()=>{const o=meni.classList.toggle('odprt');burger.setAttribute('aria-expanded',o)});
   meni.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{meni.classList.remove('odprt');burger.setAttribute('aria-expanded','false')}));
 
-  document.querySelectorAll('.st-k').forEach(k=>k.addEventListener('pointermove',e=>{const r=k.getBoundingClientRect();k.style.setProperty('--mx',(e.clientX-r.left)+'px');k.style.setProperty('--my',(e.clientY-r.top)+'px')}));
-
-  const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vid');io.unobserve(x.target)}}),{threshold:.12});
-  document.querySelectorAll('.raz').forEach(el=>io.observe(el));
   $('leto').textContent=new Date().getFullYear();
 })();
 </script>
 <script>
 (function(){
-  const $=id=>document.getElementById(id), fino=matchMedia('(hover:hover) and (pointer:fine)').matches, mirno=matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  // napredek drsenja
-  const nap=$('napredek');
-  const np=()=>{const h=document.documentElement.scrollHeight-innerHeight;nap.style.transform='scaleX('+(h>0?scrollY/h:0)+')'};
-  addEventListener('scroll',np,{passive:true});np();
-
-  // naslovi po besedah
-  document.querySelectorAll('section .raz h2').forEach(h2=>{
-    let i=0;
-    [...h2.childNodes].forEach(n=>{
-      if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='beseda';s.innerHTML='<i style="--i:'+(i++)+'">'+w+'</i>';f.append(s)});n.replaceWith(f)}
-      else if(n.nodeType===1&&n.tagName!=='BR'){const s=document.createElement('span');s.className='beseda';const w=document.createElement('i');w.style.setProperty('--i',i++);n.replaceWith(s);w.append(n);s.append(w)}
-    });
-  });
-
-  // ikone storitev se izrišejo
-  document.querySelectorAll('.st-k:not(.glavna) svg').forEach(s=>{s.classList.add('risi');s.querySelectorAll('path,rect').forEach(p=>p.setAttribute('pathLength','1'))});
-
-  // števci
-  const sio=new IntersectionObserver(e=>e.forEach(x=>{if(!x.isIntersecting)return;sio.unobserve(x.target);const el=x.target,to=+el.dataset.do,t0=performance.now();
-    const k=t=>{const p=Math.min(1,(t-t0)/1400),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v;if(p<1)requestAnimationFrame(k)};mirno?el.textContent=to:requestAnimationFrame(k)}),{threshold:.6});
-  document.querySelectorAll('.stevci b').forEach(b=>sio.observe(b));
-
-  // magnetni gumbi + val ob kliku
-  document.querySelectorAll('.btn').forEach(b=>{
-    if(fino&&!mirno&&b.classList.contains('btn-r')){
-      b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28-2)+'px)'});
-      b.addEventListener('pointerleave',()=>b.style.transform='');
-    }
-    b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),v=document.createElement('span');v.className='val';v.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.append(v);setTimeout(()=>v.remove(),650)});
-  });
+  const $=id=>document.getElementById(id);
 
   // storitve – podrobnosti v panelu
   const S=[
@@ -878,6 +682,5 @@ footer a:hover{color:var(--rum)}
   document.querySelectorAll('.vpr').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.vpr').forEach(o=>{if(o!==d)o.open=false})}));
 })();
 </script>
-<script type="module" src="js/hisa.js"></script>
 </body>
 </html>
